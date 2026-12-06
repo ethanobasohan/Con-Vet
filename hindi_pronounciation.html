@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <title>Hindi Pronunciation</title>
+    <style>
+        body {
+            font-family: "Press Start 2P", cursive;
+            color: rgb(255, 255, 255);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            background-color: #f0f8ff;
+            background-image: url('hindi_pronounce_back.png');
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: center;
+            cursor: url('drum.png'), auto;
+            overflow-y: auto;
+        }
+
+        #question-container {
+            width: 90%;
+            text-align: center;
+            margin-top: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .level-container {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .level {
+            font-size: 24px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .arrows {
+            font-family: "Press Start 2P", cursive;
+            margin: 0 10px;
+            cursor: pointer;
+            font-size: 40px;
+        }
+
+        .level-dropdown {
+            display: none;
+            position: absolute;
+            background-color: black;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            padding: 10px;
+            margin-top: 10px;
+            max-width: 200px;
+        }
+
+        .level-dropdown div {
+            padding: 5px;
+            cursor: pointer;
+        }
+
+        .level-dropdown div:hover {
+            background-color: #ddd;
+        }
+
+        #wordList {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 20px;
+            width: 100%;
+            max-width: 800px;
+            margin: auto;
+            text-align: center;
+        }
+
+        .word {
+            font-family: "Press Start 2P", cursive;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 120px;
+            height: 60px;
+            background-color: #865643;
+            color: white;
+            font-size: 18px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+
+        .word:hover {
+            background-color: #9e8869;
+            transform: scale(1.1);
+        }
+
+        #goback-container {
+            position: absolute;
+            bottom: 500px;
+            left: 50px; 
+        }
+
+        #goback-container img {
+            width: 200px;
+            height: auto;
+        }
+
+        #goback-container img:hover {
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+<body>
+    <audio id="bg-music" src="silent.wav" autoplay loop></audio>
+
+    <div id="question-container">
+        <div class="level-container">
+            <span class="arrows" id="prevLevel">&#8592;</span> <!-- Left Arrow -->
+            <div class="level" id="level" onclick="toggleDropdown()">Level 1</div> <!-- Clickable level name -->
+            <span class="arrows" id="nextLevel">&#8594;</span> <!-- Right Arrow -->
+        </div>
+
+        <div id="levelDropdown" class="level-dropdown">
+            <!-- Dropdown menu populated here -->
+        </div>
+
+        <h2 class="question">Click for Pronunciation</h2>
+        <div id="wordList"></div>
+        <audio id="audio"></audio>
+    </div>
+
+    <div id="goback-container">
+        <a href="all_hindi_levels.html">
+        <img src="go_back.gif" alt="Goback">
+        </a>
+        <h3>Go Back</h3>
+    </div>
+
+    <script>
+        // Array of levels with words and their corresponding audio files
+        const levels = [
+            [ // Level 1
+                { word: "Nameste", audio: "hindi_sounds/namaste.mp3" },
+                { word: "Alavida", audio: "hindi_sounds/alavida.mp3" },
+                { word: "shubh prabhaat", audio: "hindi_sounds/shubh_prabhaat.mp3" },
+                { word: "shubh dopahar", audio: "hindi_sounds/shub_dopahar.mp3" },
+                { word: "shubh sandhya", audio: "hindi_sounds/shubh_sandhya.mp3" },
+                { word: "shubh raatri", audio: "hindi_sounds/shubh_raatri.mp3" },
+                { word: "aap kaise hain", audio: "hindi_sounds/aap_kaise_hain.mp3" },
+            ],
+            [ // Level 2
+                { word: "mujhe", audio: "hindi_sounds/mujhe.mp3" },
+                { word: "aap", audio: "hindi_sounds/aap.mp3" },
+                { word: "ham", audio: "hindi_sounds/ham.mp3" },
+                { word: "ve", audio: "hindi_sounds/ve.mp3" },
+                { word: "vah", audio: "hindi_sounds/vah.mp3" },
+                { word: "hamaara", audio: "hindi_sounds/hamaara.mp3" },
+                { word: "yah", audio: "hindi_sounds/yah.mp3" },
+            ],
+            [ // Level 3
+                { word: "Maan", audio: "hindi_sounds/maan.mp3" },
+                { word: "Paapa", audio: "hindi_sounds/paapa.mp3" },
+                { word: "Bhaee", audio: "hindi_sounds/bhaee.mp3" },
+                { word: "Bahan", audio: "hindi_sounds/bahan.mp3" },
+                { word: "chaacha", audio: "hindi_sounds/chaacha.mp3" },
+                { word: "chaachee", audio: "hindi_sounds/chaachee.mp3" },
+                { word: "daada", audio: "hindi_sounds/daada.mp3" },
+                { word: "daadee", audio: "hindi_sounds/daadee.mp3" },
+            ],
+            [ // Level 4
+                { word: "cheeta", audio: "hindi_sounds/cheeta.mp3" },
+                { word: "tendua", audio: "hindi_sounds/tendua.mp3" },
+                { word: "gainda", audio: "hindi_sounds/gainda.mp3" },
+                { word: "haathee", audio: "hindi_sounds/haathee.mp3" },
+                { word: "kobara", audio: "hindi_sounds/kobara.mp3" },
+                { word: "mor", audio: "hindi_sounds/mor.mp3" },
+                { word: "ajagar", audio: "hindi_sounds/ajagar.mp3" },
+                { word: "sher", audio: "hindi_sounds/sher.mp3" },
+                { word: "bandar", audio: "hindi_sounds/bandar.mp3" }
+            ],
+            [ // Level 5
+                { word: "khush", audio: "hindi_sounds/khush.mp3" },
+                { word: "dukhad", audio: "hindi_sounds/dukhad.mp3" },
+                { word: "gussa", audio: "hindi_sounds/gussa.mp3" },
+                { word: "ooba hua", audio: "hindi_sounds/ooba_hua.mp3" },
+                { word: "utasaahit", audio: "hindi_sounds/utasaahit.mp3" },
+                { word: "dura hua", audio: "hindi_sounds/dura_hua.mp3" },
+                { word: "sharmanaak", audio: "hindi_sounds/sharmanaak.mp3" },
+                { word: "niraash", audio: "hindi_sounds/niraash.mp3" },
+                { word: "aabhaaree", audio: "hindi_sounds/aabhaaree.mp3" },
+                { word: "beemaar", audio: "hindi_sounds/beemaar.mp3" }
+            ],
+            [ // Level 6
+                { word: "ek", audio: "hindi_sounds/ek.mp3" },
+                { word: "do", audio: "hindi_sounds/do.mp3" },
+                { word: "teen", audio: "hindi_sounds/teen.mp3" },
+                { word: "chaar", audio: "hindi_sounds/chaar.mp3" },
+                { word: "paanch", audio: "hindi_sounds/paanch.mp3" },
+                { word: "chhah", audio: "hindi_sounds/chhah.mp3" },
+                { word: "saat", audio: "hindi_sounds/saat.mp3" },
+                { word: "auth", audio: "hindi_sounds/aath.mp3" },
+                { word: "nau", audio: "hindi_sounds/nau.mp3" },
+                { word: "das", audio: "hindi_sounds/das.mp3" }
+            ],
+            [ // Level 7
+                { word: "ghar", audio: "hindi_sounds/ghar.mp3" },
+                { word: "vidyaalay", audio: "hindi_sounds/vidyaalay.mp3" },
+                { word: "baazaar", audio: "hindi_sounds/baazaar.mp3" },
+                { word: "paark", audio: "hindi_sounds/paark.mp3" },
+                { word: "girajaaghar", audio: "hindi_sounds/girajaaghar.mp3" },
+                { word: "restorent", audio: "hindi_sounds/restorent.mp3" },
+                { word: "shahar", audio: "hindi_sounds/shahar.mp3" },
+                { word: "aspataal", audio: "hindi_sounds/aspataal.mp3" },
+                { word: "jangal", audio: "hindi_sounds/jangal.mp3" },
+                { word: "gaanv", audio: "hindi_sounds/gaanv.mp3" }
+            ],
+            [ // Level 8
+                { word: "mez", audio: "hindi_sounds/mez.mp3" },
+                { word: "kursee", audio: "hindi_sounds/kursee.mp3" },
+                { word: "bistar", audio: "hindi_sounds/bistar.mp3" },
+                { word: "daravaaja", audio: "hindi_sounds/daravaaja.mp3" },
+                { word: "khidakee", audio: "hindi_sounds/khidakee.mp3" },
+                { word: "fon", audio: "hindi_sounds/fon.mp3" },
+                { word: "kampyootar", audio: "hindi_sounds/kampyootar.mp3" },
+                { word: "kitaab", audio: "hindi_sounds/kitaab.mp3" },
+                { word: "kap", audio: "hindi_sounds/kap.mp3" },
+                { word: "katora", audio: "hindi_sounds/katora.mp3" }
+            ],
+            [ // Level 9
+                { word: "chaaval", audio: "hindi_sounds/chaaval.mp3" },
+                { word: "machhalee", audio: "hindi_sounds/machhalee.mp3" },
+                { word: "phaliyaan", audio: "hindi_sounds/phaliyaan.mp3" },
+                { word: "shoraba", audio: "hindi_sounds/shoraba.mp3" },
+                { word: "karee", audio: "hindi_sounds/karee.mp3" },
+                { word: "anda", audio: "hindi_sounds/anda.mp3" },
+                { word: "phal", audio: "hindi_sounds/phal.mp3" },
+                { word: "aaloo", audio: "hindi_sounds/aaloo.mp3" },
+                { word: "samosa", audio: "hindi_sounds/samosa.mp3" },
+                { word: "murga", audio: "hindi_sounds/murga.mp3" }
+            ],
+        ];
+
+        let currentLevel = 1;
+        const totalLevels = levels.length; // Dynamic number of levels based on the array length
+
+        // Function to load words for the current level
+        function loadWords() {
+            let wordList = document.getElementById("wordList");
+            wordList.innerHTML = ''; // Clear previous words
+            // Get the words for the current level
+            let wordsForLevel = levels[currentLevel - 1]; // Subtract 1 because array is 0-indexed
+
+            wordsForLevel.forEach(item => {
+                let wordElement = document.createElement("div");
+                wordElement.className = "word";
+                wordElement.textContent = item.word;
+                wordElement.onclick = () => playSound(item.audio);
+                wordList.appendChild(wordElement);
+            });
+
+            document.getElementById("level").textContent = `Level ${currentLevel}`;
+        }
+
+        // Play the mp3
+        function playSound(audioPath) {
+            let audio = document.getElementById("audio");
+            audio.src = audioPath;
+            audio.play();
+        }
+
+        // Show the level dropdown
+        function toggleDropdown() {
+            let dropdown = document.getElementById("levelDropdown");
+            dropdown.style.display = dropdown.style.display === "none" || dropdown.style.display === "" ? "block" : "none";
+            populateDropdown();
+        }
+
+        // Populate the dropdown with level options
+        function populateDropdown() {
+            let dropdown = document.getElementById("levelDropdown");
+            dropdown.innerHTML = ''; // Clear existing dropdown content
+
+            for (let i = 1; i <= totalLevels; i++) {
+                let levelOption = document.createElement("div");
+                levelOption.textContent = `Level ${i}`;
+                levelOption.onclick = () => changeLevel(i);
+                dropdown.appendChild(levelOption);
+            }
+        }
+
+        // Change the current level and load the words
+        function changeLevel(level) {
+            currentLevel = level;
+            loadWords();
+            document.getElementById("levelDropdown").style.display = "none";
+        }
+
+        // Go to the next level
+        function nextLevel() {
+            if (currentLevel < totalLevels) {
+                currentLevel++;
+                loadWords();
+            }
+        }
+
+        // Go to the previous level
+        function prevLevel() {
+            if (currentLevel > 1) {
+                currentLevel--;
+                loadWords();
+            }
+        }
+
+        // Add event listeners for navigation arrows
+        document.getElementById("nextLevel").onclick = nextLevel;
+        document.getElementById("prevLevel").onclick = prevLevel;
+
+        // Load words when the page is loaded
+        window.onload = loadWords;
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <title>Viet Flashcards</title>
+  <style>
+    body {
+      font-family: "Press Start 2P", cursive;
+      background: #f0f8ff;
+      background-image: url('viet_river.png');
+      background-repeat: no-repeat;
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+      cursor: url('lantern.png'), auto;
+    }
+    .card {
+      background: white;
+      border-radius: 12px;
+      padding: 30px;
+      text-align: center;
+      box-shadow: 0 0 15px rgba(0,0,0,0.1);
+      max-width: 400px;
+      width: 100%;
+    }
+    .word {
+      font-size: 24px;
+      margin-bottom: 20px;
+    }
+    button {
+      padding: 10px 20px;
+      margin: 5px;
+      border: none;
+      border-radius: 8px;
+      background: #0077cc;
+      color: white;
+      font-size: 16px;
+      font-family: "Press Start 2P", cursive;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #005fa3;
+    }
+
+        #goback-container {
+            position: absolute;
+            bottom: 500px;
+            left: 50px; 
+        }
+
+        #goback-container img {
+            width: 200px;
+            height: auto;
+        }
+
+        #goback-container img:hover {
+            transform: scale(1.1);
+        }
+
+        #springbok-container {
+    position: absolute;
+    bottom: -400px; /* Start off-screen */
+    left: 10px; /* Initial position */
+    width: 400px;
+  }
+
+  #springbok {
+    width: 200px;
+    height: auto;
+    position: relative;
+  }
+
+  </style>
+</head>
+<body>
+    <audio id="bg-music" src="silent.wav" autoplay loop></audio>
+
+
+  <div class="card">
+    <div class="word" id="englishWord">Loading...</div>
+    <div class="word" id="swahiliWord" style="color: gray;">(Hidden)</div>
+    <button onclick="showAnswer()">Show Translation</button>
+    <button onclick="nextCard()">Next Word</button>
+  </div>
+
+  <div id="goback-container">
+    <a href="flashcards.html">
+    <img src="go_back.gif" alt="Goback">
+    </a>
+    <h3>Go Back</h3>
+</div>
+
+  <script>
+    const words = [
+      { en: "Hello", sw: "xian chao" },
+      { en: "Goodbye", sw: "tam biet" },
+      { en: "Good morning", sw: "chao buoi sang" },
+      { en: "Good afternoon", sw: "chao buoi chieu" },
+      { en: "Good evening", sw: "chao buoi toi" },
+      { en: "See you", sw: "hen gap lai" },
+      { en: "Sorry", sw: "xin loi" },
+      { en: "How are you", sw: "ban khoe khong" },
+      { en: "Good luck", sw: "chuc may man" },
+      { en: "I'm fine", sw: "toi khoe" },
+      { en: "Congratulations", sw: "chuc mung" },
+      { en: "I/me", sw: "toi" },
+      { en: "You", sw: "Ban" },
+      { en: "We [inclusive]", sw: "chung ta" },
+      { en: "We [enclusive]", sw: "chung toi" },
+      { en: "They", sw: "ho" },
+      { en: "He", sw: "anh" },
+      { en: "She", sw: "chi" },
+      { en: "Who", sw: "ai" },
+      { en: "Older man", sw: "ong" },
+      { en: "Older woman", sw: "ba" },
+      { en: "Mother", sw: "me" },
+      { en: "Father", sw: "bo" },
+      { en: "Older brother", sw: "anh trai" },
+      { en: "Younger brother", sw: "em trai" },
+      { en: "Older sister", sw: "chi gai" },
+      { en: "Younger sister", sw: "em gai" },
+      { en: "Grandpa", sw: "ong gai" },
+      { en: "Grandma", sw: "ba" },
+      { en: "Grandchild", sw: "chau" },
+
+      { en: "Dog", sw: "con cho" },
+      { en: "Cat", sw: "con meo" },
+      { en: "Fish", sw: "con ca" },
+      { en: "Bird", sw: "con chim" },
+      { en: "Bird", sw: "con chim" },
+      { en: "Chicken", sw: "con ga" },
+      { en: "Cow", sw: "con bo" },
+      { en: "Pig", sw: "con heo" },
+      { en: "Rabbit", sw: "con tho" },
+      { en: "Turtle", sw: "con ru" },
+      { en: "Duck", sw: "con vit" },
+      { en: "Happy", sw: "vui" },
+      { en: "Sad", sw: "buon" },
+      { en: "Angry", sw: "gian" },
+      { en: "Bored", sw: "chan" },
+      { en: "Scared", sw: "so" },
+      { en: "Worried", sw: "lo" },
+      { en: "Like", sw: "Thich" },
+      { en: "Love", sw: "Yeu" },
+      { en: "Hate", sw: "Ghet" },
+      { en: "Curious", sw: "To mo" },
+
+
+      { en: "One", sw: "mot" },
+      { en: "Two", sw: "hai" },
+      { en: "Three", sw: "ba" },
+      { en: "Four", sw: "ban" },
+      { en: "Five", sw: "nam" },
+      { en: "Six", sw: "sau" },
+      { en: "Seven", sw: "bay" },
+      { en: "Eight", sw: "tam" },
+      { en: "Nine", sw: "chin" },
+      { en: "Ten", sw: "muoi" },
+      { en: "House", sw: "nha" },
+      { en: "School", sw: "troung" },
+      { en: "Market", sw: "cho" },
+      { en: "Park", sw: "cong vien" },
+      { en: "Church", sw: "nha tho" },
+      { en: "Restaurant", sw: "nha hang" },
+      { en: "City", sw: "thanh pho" },
+      { en: "Hospital", sw: "benh vien" },
+    
+      { en: "Table", sw: "ban" },
+      { en: "Chair", sw: "ghe" },
+      { en: "Bed", sw: "giuong" },
+      { en: "Door", sw: "cua" },
+      { en: "Window", sw: "cua so" },
+      { en: "Phone", sw: "dien thoai" },
+      { en: "Computer", sw: "may tinh" },
+      { en: "Book", sw: "sach" },
+      { en: "Cup", sw: "coc" },
+      { en: "Bowl", sw: "chen" },
+
+
+      { en: "Rice", sw: "com" },
+      { en: "Beans", sw: "banh mi" },
+      { en: "Soup", sw: "com" },
+      { en: "Fish", sw: "com chien" },
+      { en: "Egg", sw: "thit" },
+      { en: "Fruit", sw: "ca" },
+      { en: "Potato", sw: "ga" },
+      { en: "Milk", sw: "sua" },
+      { en: "Banana", sw: "ca phe" },
+      { en: "Lamb", sw: "tra" },
+      { en: "Chicken", sw: "ga" }
+    ];
+
+    let currentIndex = 0;
+
+    function shuffle(array) {
+      for (let i = array.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];
+      }
+    }
+
+    shuffle(words);
+
+    function displayCard() {
+      document.getElementById("englishWord").textContent = words[currentIndex].en;
+      document.getElementById("swahiliWord").textContent = "(Hidden)";
+    }
+
+    function showAnswer() {
+      document.getElementById("swahiliWord").textContent = words[currentIndex].sw;
+    }
+
+    function nextCard() {
+      currentIndex = (currentIndex + 1) % words.length;
+      displayCard();
+    }
+
+    displayCard();
+
+    //springbok code:
+    function springbokJump() {
+  const springbok = document.getElementById("springbok-container");
+  let leftPosition = Math.random() * (window.innerWidth - 400); // Random X position
+  springbok.style.left = `${leftPosition}px`;
+
+  // Animate the springbok
+  springbok.style.transition = "bottom 0.8s ease-out, left 0.8s linear";
+  springbok.style.bottom = "800px"; // Jump height
+
+  setTimeout(() => {
+    springbok.style.bottom = "-400px"; // Falls back down
+  }, 800);
+}
+
+// Make the springbok jump every few seconds
+setInterval(springbokJump, Math.random() * 3000 + 1500); // Jumps every 3-8 seconds randomly
+
+setTimeout(() => {
+  springbok.style.bottom = "-400px"; // Falls back down
+  springbok.style.left = `${leftPosition + 50}px`; // Moves slightly forward
+}, 800);
+  </script>
+</body>
+</html>

@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <title>Pronunciation</title>
+    <style>
+        body {
+            font-family: "Press Start 2P", cursive;
+            color: rgb(255, 255, 255);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            background-color: #f0f8ff;
+            background-image: url('jungle.png');
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: center;
+            cursor: url('drum.png'), auto;
+            overflow-y: auto;
+        }
+
+        #question-container {
+            width: 90%;
+            text-align: center;
+            margin-top: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .level-container {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .level {
+            font-size: 24px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .arrows {
+            font-family: "Press Start 2P", cursive;
+            margin: 0 10px;
+            cursor: pointer;
+            font-size: 40px;
+        }
+
+        .level-dropdown {
+            display: none;
+            position: absolute;
+            background-color: black;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            padding: 10px;
+            margin-top: 10px;
+            max-width: 200px;
+        }
+
+        .level-dropdown div {
+            padding: 5px;
+            cursor: pointer;
+        }
+
+        .level-dropdown div:hover {
+            background-color: #ddd;
+        }
+
+        #wordList {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 20px;
+            width: 100%;
+            max-width: 800px;
+            margin: auto;
+            text-align: center;
+        }
+
+        .word {
+            font-family: "Press Start 2P", cursive;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 120px;
+            height: 60px;
+            background-color: #865643;
+            color: white;
+            font-size: 18px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+
+        .word:hover {
+            background-color: #9e8869;
+            transform: scale(1.1);
+        }
+
+        #goback-container {
+            position: absolute;
+            bottom: 500px;
+            left: 50px; 
+        }
+
+        #goback-container img {
+            width: 200px;
+            height: auto;
+        }
+
+        #goback-container img:hover {
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+<body>
+    <audio id="bg-music" src="silent.wav" autoplay loop></audio>
+
+    <div id="question-container">
+        <div class="level-container">
+            <span class="arrows" id="prevLevel">&#8592;</span> <!-- Left Arrow -->
+            <div class="level" id="level" onclick="toggleDropdown()">Level 1</div> <!-- Clickable level name -->
+            <span class="arrows" id="nextLevel">&#8594;</span> <!-- Right Arrow -->
+        </div>
+
+        <div id="levelDropdown" class="level-dropdown">
+            <!-- Dropdown menu populated here -->
+        </div>
+
+        <h2 class="question">Click for Pronunciation</h2>
+        <div id="wordList"></div>
+        <audio id="audio"></audio>
+    </div>
+
+    <div id="goback-container">
+        <a href="all_swahili_levels.html">
+        <img src="go_back.gif" alt="Goback">
+        </a>
+        <h3>Go Back</h3>
+    </div>
+
+    <script>
+        // Array of levels with words and their corresponding audio files
+        const levels = [
+            [ // Level 1
+                { word: "Habari", audio: "swahili_sounds/one/habari.mp3" },
+                { word: "Kwaheri", audio: "swahili_sounds/one/kwaheri.mp3" },
+                { word: "Habari za asubuhi", audio: "swahili_sounds/one/habari_za_asubuhi.mp3" },
+                { word: "Mchana mwema", audio: "swahili_sounds/one/mchana_mwema.mp3" },
+                { word: "Jioni njema", audio: "swahili_sounds/one/jioni_njema.mp3" },
+                { word: "Usiku mwema", audio: "swahili_sounds/one/usiku mwema.mp3" },
+                { word: "Habari yako", audio: "swahili_sounds/one/habari_yako.mp3" },
+            ],
+            [ // Level 2
+                { word: "Mimi", audio: "swahili_sounds/two/mimi.mp3" },
+                { word: "Wewe", audio: "swahili_sounds/two/wewe.mp3" },
+                { word: "Sisi", audio: "swahili_sounds/two/sisi.mp3" },
+                { word: "Wao", audio: "swahili_sounds/two/wao.mp3" },
+                { word: "Yeye", audio: "swahili_sounds/two/yeye.mp3" },
+                { word: "Wetu", audio: "swahili_sounds/two/wetu.mp3" },
+                { word: "Hiyo", audio: "swahili_sounds/two/hiyo.mp3" },
+            ],
+            [ // Level 3
+                { word: "Mama", audio: "swahili_sounds/three/mama.mp3" },
+                { word: "Baba", audio: "swahili_sounds/three/baba.mp3" },
+                { word: "Kaka", audio: "swahili_sounds/three/kaka.mp3" },
+                { word: "Dada", audio: "swahili_sounds/three/dada.mp3" },
+                { word: "Mjomba", audio: "swahili_sounds/three/mjomba.mp3" },
+                { word: "Shangazi", audio: "swahili_sounds/three/shangazi.mp3" },
+                { word: "Babu", audio: "swahili_sounds/three/babu.mp3" },
+                { word: "bibi", audio: "swahili_sounds/three/bibi.mp3" },
+            ],
+            [ // Level 4
+                { word: "Simba", audio: "swahili_sounds/four/simba.mp3" },
+                { word: "Tembo", audio: "swahili_sounds/four/tembo.mp3" },
+                { word: "Duma", audio: "swahili_sounds/four/duma.mp3" },
+                { word: "Twiga", audio: "swahili_sounds/four/twiga.mp3" },
+                { word: "Tumbili", audio: "swahili_sounds/four/tumbili.mp3" },
+                { word: "Mbwa", audio: "swahili_sounds/four/mbwa.mp3" },
+                { word: "Paka", audio: "swahili_sounds/four/paka.mp3" },
+                { word: "Fisi", audio: "swahili_sounds/four/fisi.mp3" },
+                { word: "Mbuni", audio: "swahili_sounds/four/mbuni.mp3" },
+                { word: "Kifaru", audio: "swahili_sounds/four/kifaru.mp3" }
+            ],
+            [ // Level 5
+                { word: "Furaha", audio: "swahili_sounds/five/furaha.mp3" },
+                { word: "Huzuni", audio: "swahili_sounds/five/huzuni.mp3" },
+                { word: "Hasira", audio: "swahili_sounds/five/hasira.mp3" },
+                { word: "Kuchoka", audio: "swahili_sounds/five/kuchoka.mp3" },
+                { word: "Msisimko", audio: "swahili_sounds/five/msimsimko.mp3" },
+                { word: "Hofu", audio: "swahili_sounds/five/hofu.mp3" },
+                { word: "Aibu", audio: "swahili_sounds/five/aibu.mp3" },
+                { word: "Karaha", audio: "swahili_sounds/five/karaha.mp3" },
+                { word: "Mwenye shukrani", audio: "swahili_sounds/five/mwenye_shukrani.mp3" },
+                { word: "Mgonjwa", audio: "swahili_sounds/five/mgonjwa.mp3" }
+            ],
+            [ // Level 6
+                { word: "Moja", audio: "swahili_sounds/six/moja.mp3" },
+                { word: "Mbili", audio: "swahili_sounds/six/mbili.mp3" },
+                { word: "Tatu", audio: "swahili_sounds/six/tatu.mp3" },
+                { word: "Nne", audio: "swahili_sounds/six/nne.mp3" },
+                { word: "Tano", audio: "swahili_sounds/six/tano.mp3" },
+                { word: "Sita", audio: "swahili_sounds/six/sita.mp3" },
+                { word: "Saba", audio: "swahili_sounds/six/saba.mp3" },
+                { word: "Nane", audio: "swahili_sounds/six/nane.mp3" },
+                { word: "Tisa", audio: "swahili_sounds/six/tisa.mp3" },
+                { word: "Kumi", audio: "swahili_sounds/six/kumi.mp3" }
+            ],
+            [ // Level 7
+                { word: "Nymba", audio: "swahili_sounds/seven/nymba.mp3" },
+                { word: "Shule", audio: "swahili_sounds/seven/shule.mp3" },
+                { word: "Soko", audio: "swahili_sounds/seven/soko.mp3" },
+                { word: "Bustani", audio: "swahili_sounds/seven/bustani.mp3" },
+                { word: "Kanisa", audio: "swahili_sounds/seven/kanisa.mp3" },
+                { word: "Mgahawa", audio: "swahili_sounds/seven/mgahawa.mp3" },
+                { word: "Mji", audio: "swahili_sounds/seven/mji.mp3" },
+                { word: "Hospitali", audio: "swahili_sounds/seven/hospitali.mp3" },
+                { word: "Msitu", audio: "swahili_sounds/seven/msitu.mp3" },
+                { word: "Kijiji", audio: "swahili_sounds/seven/kijiji.mp3" }
+            ],
+            [ // Level 8
+                { word: "Meza", audio: "swahili_sounds/eight/meza.mp3" },
+                { word: "Mwenyekiti", audio: "swahili_sounds/eight/mwenyekiti.mp3" },
+                { word: "Kitanda", audio: "swahili_sounds/eight/kitanda.mp3" },
+                { word: "Mlango", audio: "swahili_sounds/eight/mlango.mp3" },
+                { word: "Dirisha", audio: "swahili_sounds/eight/dirisha.mp3" },
+                { word: "Simu", audio: "swahili_sounds/eight/simu.mp3" },
+                { word: "Kompyuta", audio: "swahili_sounds/eight/kompyuta.mp3" },
+                { word: "Kitabu", audio: "swahili_sounds/eight/kitabu.mp3" },
+                { word: "Kikombe", audio: "swahili_sounds/eight/kikombe.mp3" },
+                { word: "Bakuli", audio: "swahili_sounds/eight/bakuli.mp3" }
+            ],
+            [ // Level 9
+                { word: "Mchele", audio: "swahili_sounds/nine/mchele.mp3" },
+                { word: "Maharage", audio: "swahili_sounds/nine/maharage.mp3" },
+                { word: "Supu", audio: "swahili_sounds/nine/supu.mp3" },
+                { word: "Samaki", audio: "swahili_sounds/nine/samaki.mp3" },
+                { word: "Yai", audio: "swahili_sounds/nine/yai.mp3" },
+                { word: "Matunda", audio: "swahili_sounds/nine/matunda.mp3" },
+                { word: "Viazi", audio: "swahili_sounds/nine/viazi.mp3" },
+                { word: "Kuku", audio: "swahili_sounds/nine/kuku.mp3" },
+                { word: "Ndizi", audio: "swahili_sounds/nine/ndizi.mp3" },
+                { word: "Mwanakondoo", audio: "swahili_sounds/nine/mwanakondoo.mp3" }
+            ],
+        ];
+
+        let currentLevel = 1;
+        const totalLevels = levels.length; // Dynamic number of levels based on the array length
+
+        // Function to load words for the current level
+        function loadWords() {
+            let wordList = document.getElementById("wordList");
+            wordList.innerHTML = ''; // Clear previous words
+            // Get the words for the current level
+            let wordsForLevel = levels[currentLevel - 1]; // Subtract 1 because array is 0-indexed
+
+            wordsForLevel.forEach(item => {
+                let wordElement = document.createElement("div");
+                wordElement.className = "word";
+                wordElement.textContent = item.word;
+                wordElement.onclick = () => playSound(item.audio);
+                wordList.appendChild(wordElement);
+            });
+
+            document.getElementById("level").textContent = `Level ${currentLevel}`;
+        }
+
+        // Play the mp3
+        function playSound(audioPath) {
+            let audio = document.getElementById("audio");
+            audio.src = audioPath;
+            audio.play();
+        }
+
+        // Show the level dropdown
+        function toggleDropdown() {
+            let dropdown = document.getElementById("levelDropdown");
+            dropdown.style.display = dropdown.style.display === "none" || dropdown.style.display === "" ? "block" : "none";
+            populateDropdown();
+        }
+
+        // Populate the dropdown with level options
+        function populateDropdown() {
+            let dropdown = document.getElementById("levelDropdown");
+            dropdown.innerHTML = ''; // Clear existing dropdown content
+
+            for (let i = 1; i <= totalLevels; i++) {
+                let levelOption = document.createElement("div");
+                levelOption.textContent = `Level ${i}`;
+                levelOption.onclick = () => changeLevel(i);
+                dropdown.appendChild(levelOption);
+            }
+        }
+
+        // Change the current level and load the words
+        function changeLevel(level) {
+            currentLevel = level;
+            loadWords();
+            document.getElementById("levelDropdown").style.display = "none";
+        }
+
+        // Go to the next level
+        function nextLevel() {
+            if (currentLevel < totalLevels) {
+                currentLevel++;
+                loadWords();
+            }
+        }
+
+        // Go to the previous level
+        function prevLevel() {
+            if (currentLevel > 1) {
+                currentLevel--;
+                loadWords();
+            }
+        }
+
+        // Add event listeners for navigation arrows
+        document.getElementById("nextLevel").onclick = nextLevel;
+        document.getElementById("prevLevel").onclick = prevLevel;
+
+        // Load words when the page is loaded
+        window.onload = loadWords;
+    </script>
+
+</body>
+</html>

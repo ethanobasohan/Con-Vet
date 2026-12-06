@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <title>Swahili Dictionary</title>
+    <style>
+        body {
+            font-family: "Press Start 2P", cursive;
+            color: rgb(255, 255, 255);
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            background-color: #f0f8ff;
+            background-image: url('swahili_backg.png');
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: center;
+            cursor: url('con_vet_cursor.gif'), auto;
+            overflow-y: hidden;
+        }
+
+        .level-container {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .level {
+            font-size: 24px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .arrows {
+            font-family: "Press Start 2P", cursive;
+            margin: 0 10px;
+            cursor: pointer;
+            font-size: 40px;
+        }
+
+        .level-dropdown {
+            display: none;
+            position: absolute;
+            background-color: black;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            padding: 10px;
+            margin-top: 10px;
+            max-width: 200px;
+        }
+
+        .level-dropdown div {
+            padding: 5px;
+            cursor: pointer;
+        }
+
+        .level-dropdown div:hover {
+            background-color: #ddd;
+        }
+
+        #wordList {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            max-width: 90%;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .word {
+            font-family: "Press Start 2P", cursive;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 170px;
+            height: 66px;
+            padding: 4px;
+            color: white;
+            background-color: #5c4a3d;
+            font-size: 14px;
+            border-radius: 20px;
+            cursor: pointer;
+            text-align: center;
+            transition: background-color 0.3s, transform 0.2s;
+            box-shadow: 0 3px 5px rgba(0, 0, 0, 0.3);
+        }
+
+        .word span {
+            font-size: 11px;
+            margin-top: 4px;
+        }
+
+        .word:hover {
+            background-color: #9e8869;
+            transform: scale(1.05);
+        }
+
+        #goback-container {
+            position: absolute;
+            top: 50px;
+            left: 50px;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        #goback-container img {
+            width: 200px;
+            height: auto;
+            display: block;
+            pointer-events: auto;
+        }
+
+        #goback-container img:hover {
+            transform: scale(1.1);
+        }
+
+        #dictionary-container {
+            position: absolute;
+            bottom: 50px;
+            left: 450px; 
+            z-index: 1;
+        }
+
+        #dictionary-container img {
+            width: 600px;
+            height: auto;
+        }
+
+        #words-container {
+            width: 100%;
+            text-align: center;
+            margin-top: 100px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            z-index: 100;
+            position: relative
+        }
+
+        #words-scroll-wrapper {
+            z-index: 5;
+            position: relative;
+            max-height: 60vh;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-bottom: 100px;
+            margin-top: 120px;
+            margin-bottom: 0;
+            margin-right: 25px;
+            overflow-y: hidden;
+        }
+
+        #nav-buttons {
+            position: fixed;
+            bottom: 20px;
+            left: 49%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 350px;
+            align-items: flex-end;
+            z-index: 999;
+        }
+
+        #nav-buttons img {
+            cursor: pointer;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            margin: 0;
+            padding: 0;
+            transition: transform 0.2s;
+        }
+
+        #nav-buttons img:hover {
+            transform: scale(1.1);
+        }
+
+    </style>
+</head>
+<body>
+    <audio id="bg-music" src="silent.wav" autoplay loop></audio>
+
+    <div id="goback-container">
+        <a href="dict.html">
+            <img src="go_back.gif" alt="Goback">
+        </a>
+        <h3>Go Back</h3>
+    </div>    
+
+    <div id="dictionary-container">
+        <h3 style="margin-left: 120px;">Swahili Dictionary</h3>
+        <img src="dictionary(no arrow) (2).gif" alt="Dictionary">
+    </div>
+
+    <div id="nav-buttons">
+        <img src="left_arrow.gif" onclick="prevPage()" alt="Previous">
+        <img src="right_arrow.gif" onclick="nextPage()" alt="Next">
+    </div>
+    
+    <div id="words-scroll-wrapper">
+        <div id="wordList"></div>
+    </div>
+
+    <script>
+        let currentPage = 0;
+
+        const wordPairs = [
+            { swahili: "Habari", english: "(Hello)" },
+            { swahili: "Kwaheri", english: "(Goodbye)" },
+            { swahili: "Habari za asubuhi", english: "(Good morning)" },
+            { swahili: "Mchana mwema", english: "(Good afternoon)" },
+            { swahili: "Jioni njema", english: "(Good evening)" },
+            { swahili: "Usiku mwema", english: "(Good night)" },
+            { swahili: "Habari yako", english: "(How are you)" },
+
+            { swahili: "Mimi", english: "(I)" },
+            { swahili: "Wewe", english: "(You)" },
+            { swahili: "Sisi", english: "(We)" },
+            { swahili: "Wao", english: "(They)" },
+            { swahili: "Yeye", english: "(He or she)" },
+            { swahili: "Wetu", english: "(Our)" },
+            { swahili: "Hiyo", english: "(It)" },
+
+            { swahili: "Mama", english: "(Mother)" },
+            { swahili: "Baba", english: "(Father)" },
+            { swahili: "Kaka", english: "(Brother)" },
+            { swahili: "dada", english: "(Sister)" },
+            { swahili: "Mjomba", english: "(Uncle)" },
+            { swahili: "Shangazi", english: "(Aunt)" },
+            { swahili: "Bibi", english: "(Grandma)" },
+            { swahili: "Babu", english: "(Grandpa)" },
+
+            { swahili: "Simba", english: "(Lion)" },
+            { swahili: "Tembo", english: "(Elephant)" },
+            { swahili: "Duma", english: "(Cheetah)" },
+            { swahili: "Twiga", english: "(Giraffe)" },
+            { swahili: "Tumbili", english: "(Monkey)" },
+            { swahili: "Mbwa", english: "(Dog)" },
+            { swahili: "Paka", english: "(Cat)" },
+            { swahili: "Fisi", english: "(Hyena)" },
+            { swahili: "Mbuni", english: "(Ostrich)" },
+            { swahili: "Kifaru", english: "(Rhino)" },
+
+            { swahili: "Furaha", english: "(Happy)" },
+            { swahili: "Huzuni", english: "(Sad)" },
+            { swahili: "Hasira", english: "(Angry)" },
+            { swahili: "Kuchoka", english: "(Bored)" },
+            { swahili: "Msisimko", english: "(Excited)" },
+            { swahili: "Hofu", english: "(Scared)" },
+            { swahili: "Aibu", english: "(Shame)" },
+            { swahili: "Karaha", english: "(Disgust)" },
+            { swahili: "Mwenye shukrani", english: "(Grateful)" },
+            { swahili: "Mgonjwa", english: "(Unhealthy)" },
+
+            { swahili: "Moja", english: "(One)" },
+            { swahili: "Mbili", english: "(Two)" },
+            { swahili: "Tatu", english: "(Three)" },
+            { swahili: "Nne", english: "(Four)" },
+            { swahili: "Tano", english: "(Five)" },
+            { swahili: "Sita", english: "(Six)" },
+            { swahili: "Saba", english: "(Seven)" },
+            { swahili: "Nane", english: "(Eight)" },
+            { swahili: "Tisa", english: "(Nine)" },
+            { swahili: "Kumi", english: "(Ten)" },
+
+            { swahili: "Nyumba", english: "(House)" },
+            { swahili: "Shule", english: "(School)" },
+            { swahili: "Soko", english: "(Market)" },
+            { swahili: "Bustani", english: "(Park)" },
+            { swahili: "Kanisa", english: "(Church)" },
+            { swahili: "Mgahawa", english: "(Restaurant)" },
+            { swahili: "Mji", english: "(City)" },
+            { swahili: "Hospitali", english: "(Hospital)" },
+            { swahili: "Msitu", english: "(Forest)" },
+            { swahili: "Kijiji", english: "(Village)" },
+
+            { swahili: "Meza", english: "(Table)" },
+            { swahili: "Mwenyekiti", english: "(Chair)" },
+            { swahili: "Kitanda", english: "(Bed)" },
+            { swahili: "Mlango", english: "(Door)" },
+            { swahili: "Dirisha", english: "(Window)" },
+            { swahili: "Simu", english: "(Phone)" },
+            { swahili: "Kompyuta", english: "(Computer)" },
+            { swahili: "Kitabu", english: "(Book)" },
+            { swahili: "Kikombe", english: "(Cup)" },
+            { swahili: "Bakuli", english: "(Bowl)" },
+
+            { swahili: "Mchele", english: "(Rice)" },
+            { swahili: "Maharage", english: "(Beans)" },
+            { swahili: "Supu", english: "(Soup)" },
+            { swahili: "Samaki", english: "(Fish)" },
+            { swahili: "Yai", english: "(Egg)" },
+            { swahili: "Matunda", english: "(Fruit)" },
+            { swahili: "Viazi", english: "(Potato)" },
+            { swahili: "Ugali", english: "(Ugali)" },
+            { swahili: "Ndizi", english: "(Banana)" },
+            { swahili: "Mwanakondoo", english: "(Lamb)" },
+            { swahili: "Kuku", english: "(Chicken)" },
+        ];
+        const wordsPerPageList = Array(Math.ceil(wordPairs.length / 7)).fill(7);
+
+        function renderWords() {
+            const wordList = document.getElementById('wordList');
+            wordList.innerHTML = "";
+            // Get how many words to show on the current page
+            const wordsThisPage = wordsPerPageList[currentPage] || 0;
+
+            // Calculate starting index
+            const start = wordsPerPageList
+                .slice(0, currentPage)
+                .reduce((sum, num) => sum + num, 0);
+            const end = start + wordsThisPage;
+
+            wordPairs.slice(start, end).forEach(pair => {
+                const wordDiv = document.createElement('div');
+                wordDiv.className = "word";
+                wordDiv.innerHTML = `${pair.swahili}<br><span>${pair.english}</span>`;
+
+                wordDiv.addEventListener('click', () => {
+                    console.log(`Clicked: ${pair.swahili}`);
+                    // ADD AUDIO HERE/REPLACE PRONUNCIATION?
+                });
+                wordList.appendChild(wordDiv);
+            });
+        }
+
+
+function nextPage() {
+    if (currentPage < wordsPerPageList.length - 1) {
+        currentPage++;
+        renderWords();
+    }
+}
+
+function prevPage() {
+    if (currentPage > 0) {
+        currentPage--;
+        renderWords();
+    }
+}
+
+renderWords();
+
+    </script>
+
+</body>
+</html>

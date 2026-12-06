@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <title>Con Vet Dictionary</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            color: rgb(255, 255, 255);
+            background-color: black;
+            font-family: "Press Start 2P", cursive;
+            text-align: center;
+            cursor: url('con_vet_cursor.gif'), auto;
+        }
+
+        #tophalf-container {
+            position: absolute;
+            bottom: -100px;
+            left: 390px; 
+        }
+
+        #tophalf-container img {
+            width: 700px;
+            height: auto;
+        }
+
+        #middlehalf1-container {
+            position: absolute;
+            bottom: -100px;
+            left: 390px; 
+        }
+
+        #middlehalf1-container img {
+            width: 700px;
+            height: auto;
+        }
+
+        #middlehalf2-container {
+            position: absolute;
+            bottom: -200px;
+            left: 390px; 
+        }
+
+        #middlehalf2-container img {
+            width: 700px;
+            height: auto;
+        }
+
+        #middlehalf3-container {
+            position: absolute;
+            bottom: -300px;
+            left: 390px; 
+        }
+
+        #middlehalf3-container img {
+            width: 700px;
+            height: auto;
+        }
+
+        #flashcards-container {
+            position: absolute;
+            bottom: 600px;
+            left: 460px; 
+        }
+
+        #flashcards-container {
+            position: absolute;
+            bottom: 550px;
+            left: 460px; 
+        }
+
+        #goback-container {
+            position: absolute;
+            bottom: 500px;
+            left: 50px; 
+        }
+
+        #goback-container img {
+            width: 200px;
+            height: auto;
+        }
+
+        #goback-container img:hover {
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+<body>
+    <audio id="bg-music" src="silent.wav" autoplay loop></audio>
+
+    <div id="tophalf-container">
+        <h1>Minigames</h1>
+        <img src="dict_top_half.png" alt="Game Mascot Title">
+    </div>
+
+    <div id="middlehalf1-container">
+        <img src="dict_middle_half.png" alt="Game Mascot Title">
+    </div>
+
+    <div id="middlehalf2-container">
+        <img src="dict_middle_half.png" alt="Game Mascot Title">
+    </div>
+
+    <div id="middlehalf3-container">
+        <img src="dict_middle_half.png" alt="Game Mascot Title">
+    </div>
+
+    <div id="goback-container">
+        <a href="main_page.html">
+        <img src="go_back.gif" alt="Goback">
+        </a>
+        <h3>Go Back</h3>
+    </div>
+
+    <div id="flashcards-container">
+        <a href="flashcards.html">
+            <h3 style="color: white;">Flashcards</h3>
+        </a>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <title>Hindi Flashcards</title>
+  <style>
+    body {
+      font-family: "Press Start 2P", cursive;
+      background: #f0f8ff;
+      background-image: url('hindi_jungle.png');
+      background-repeat: no-repeat;
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+      cursor: url('drum.png'), auto;
+    }
+    .card {
+      background: white;
+      border-radius: 12px;
+      padding: 30px;
+      text-align: center;
+      box-shadow: 0 0 15px rgba(255, 255, 255, 0.1);
+      max-width: 400px;
+      width: 100%;
+    }
+    .word {
+      font-size: 24px;
+      margin-bottom: 20px;
+    }
+    button {
+      padding: 10px 20px;
+      margin: 5px;
+      border: none;
+      border-radius: 8px;
+      background: #0077cc;
+      color: white;
+      font-size: 16px;
+      font-family: "Press Start 2P", cursive;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #005fa3;
+    }
+
+        #goback-container {
+            position: absolute;
+            bottom: 500px;
+            left: 50px; 
+        }
+
+        #goback-container img {
+            width: 200px;
+            height: auto;
+        }
+
+        #goback-container img:hover {
+            transform: scale(1.1);
+        }
+
+        #springbok-container {
+    position: absolute;
+    bottom: -400px; /* Start off-screen */
+    left: 10px; /* Initial position */
+    width: 400px;
+  }
+
+  #springbok {
+    width: 200px;
+    height: auto;
+    position: relative;
+  }
+
+  </style>
+</head>
+<body>
+    <audio id="bg-music" src="silent.wav" autoplay loop></audio>
+
+
+  <div class="card">
+    <div class="word" id="englishWord">Loading...</div>
+    <div class="word" id="swahiliWord" style="color: gray;">(Hidden)</div>
+    <button onclick="showAnswer()">Show Translation</button>
+    <button onclick="nextCard()">Next Word</button>
+  </div>
+
+  <div id="goback-container">
+    <a href="flashcards.html">
+    <img src="go_back.gif" alt="Goback">
+    </a>
+    <h3>Go Back</h3>
+</div>
+
+  <script>
+    const words = [
+      { en: "Hello", sw: "Nameste" },
+      { en: "Goodbye", sw: "Alavida" },
+      { en: "Good morning", sw: "shubh prabhaat" },
+      { en: "Good afternoon", sw: "shubh dopahar" },
+      { en: "Good evening", sw: "shubh sandhya" },
+      { en: "Good night", sw: "shubh raatri" },
+      { en: "How are you", sw: "aap kaise hain" },
+      { en: "I/me", sw: "mujhe" },
+      { en: "You", sw: "aap" },
+      { en: "We", sw: "ham" },
+      { en: "They", sw: "ve" },
+      { en: "He / she", sw: "vah" },
+      { en: "Our", sw: "hamaara" },
+      { en: "It", sw: "yah" },
+      { en: "Mom", sw: "maan" },
+      { en: "Dad", sw: "paapa" },
+      { en: "Brother", sw: "bhaee" },
+      { en: "Sister", sw: "bahan" },
+      { en: "Uncle", sw: "chaacha" },
+      { en: "Aunt", sw: "chaachee" },
+      { en: "Grandpa", sw: "daada" },
+      { en: "Grandma", sw: "daadee" },
+      { en: "Tiger", sw: "cheeta" },
+      { en: "Panther", sw: "tendua" },
+      { en: "Rhinoceros", sw: "gainda" },
+      { en: "Elephant", sw: "haathee" },
+      { en: "Cobra", sw: "kobara" },
+      { en: "Peacock", sw: "Mor" },
+      { en: "Python", sw: "ajagar" },
+      { en: "Bear", sw: "bhaaloo" },
+      { en: "Lion", sw: "sher" },
+      { en: "Monkey", sw: "bandar" },
+      { en: "Happy", sw: "khush" },
+      { en: "Sad", sw: "dukhad" },
+      { en: "Angry", sw: "gussa" },
+      { en: "Bored", sw: "ooba hua" },
+      { en: "Excited", sw: "utasaahit" },
+      { en: "Scared", sw: "dura hua" },
+      { en: "Shameful", sw: "sharmanaak" },
+      { en: "Disappointed", sw: "niraash" },
+      { en: "Grateful", sw: "aabhaaree" },
+      { en: "Unhealthy", sw: "beemaar" },
+      { en: "One", sw: "ek" },
+      { en: "Two", sw: "do" },
+      { en: "Three", sw: "teen" },
+      { en: "Four", sw: "chaar" },
+      { en: "Five", sw: "paanch" },
+      { en: "Six", sw: "chhah" },
+      { en: "Seven", sw: "saat" },
+      { en: "Eight", sw: "aath" },
+      { en: "Nine", sw: "nau" },
+      { en: "Ten", sw: "das" },
+      { en: "House", sw: "ghar" },
+      { en: "School", sw: "vidyaalay" },
+      { en: "Market", sw: "baazaar" },
+      { en: "Park", sw: "paark" },
+      { en: "Church", sw: "girajaaghar" },
+      { en: "Restaurant", sw: "restorent" },
+      { en: "City", sw: "shahar" },
+      { en: "Hospital", sw: "aspataal" },
+      { en: "Forest", sw: "jangal" },
+      { en: "Village", sw: "gaanv" },
+      { en: "Table", sw: "mez" },
+      { en: "Chair", sw: "kursee" },
+      { en: "Bed", sw: "bistar" },
+      { en: "Door", sw: "daravaaja" },
+      { en: "Window", sw: "khidakee" },
+      { en: "Phone", sw: "fon" },
+      { en: "Computer", sw: "kampyootar" },
+      { en: "Book", sw: "kitaab" },
+      { en: "Cup", sw: "kap" },
+      { en: "Bowl", sw: "katora" },
+      { en: "Rice", sw: "chaaval" },
+      { en: "Beans", sw: "phaliyaan" },
+      { en: "Soup", sw: "shoraba" },
+      { en: "Curry", sw: "karee" },
+      { en: "Egg", sw: "anda" },
+      { en: "Fruit", sw: "phal" },
+      { en: "Potato", sw: "aaloo" },
+      { en: "Samosa", sw: "samosa" },
+      { en: "Chicken", sw: "murga" }
+    ];
+
+    let currentIndex = 0;
+
+    function shuffle(array) {
+      for (let i = array.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];
+      }
+    }
+
+    shuffle(words);
+
+    function displayCard() {
+      document.getElementById("englishWord").textContent = words[currentIndex].en;
+      document.getElementById("swahiliWord").textContent = "(Hidden)";
+    }
+
+    function showAnswer() {
+      document.getElementById("swahiliWord").textContent = words[currentIndex].sw;
+    }
+
+    function nextCard() {
+      currentIndex = (currentIndex + 1) % words.length;
+      displayCard();
+    }
+
+    displayCard();
+
+    //springbok code:
+    function springbokJump() {
+  const springbok = document.getElementById("springbok-container");
+  let leftPosition = Math.random() * (window.innerWidth - 400); // Random X position
+  springbok.style.left = `${leftPosition}px`;
+
+  // Animate the springbok
+  springbok.style.transition = "bottom 0.8s ease-out, left 0.8s linear";
+  springbok.style.bottom = "800px"; // Jump height
+
+  setTimeout(() => {
+    springbok.style.bottom = "-400px"; // Falls back down
+  }, 800);
+}
+
+// Make the springbok jump every few seconds
+setInterval(springbokJump, Math.random() * 3000 + 1500); // Jumps every 3-8 seconds randomly
+
+setTimeout(() => {
+  springbok.style.bottom = "-400px"; // Falls back down
+  springbok.style.left = `${leftPosition + 50}px`; // Moves slightly forward
+}, 800);
+  </script>
+</body>
+</html>

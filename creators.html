@@ -1,0 +1,179 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Creators</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+
+<style>
+    * {
+        box-sizing: border-box;
+    }
+
+    html, body {
+        margin: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+    }
+
+    body {
+        background: black;
+        color: white;
+        font-family: 'Press Start 2P', monospace;
+    }
+
+    /* Centered gibbon animation */
+    #gibbon {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+
+        transform: translate(-50%, -50%);
+
+        width: 500px;
+        height: 500px;
+
+        object-fit: contain;
+        image-rendering: pixelated;
+
+        z-index: 1;
+    }
+
+    /* Container for scrolling text */
+    #scrollContainer {
+        position: fixed;
+        inset: 0;
+        overflow: hidden;
+        z-index: 2;
+        pointer-events: none;
+    }
+
+    /* All lines move together */
+    #scrollText {
+        position: absolute;
+        top: 100%;
+        left: 50%;
+
+        transform: translateX(-50%);
+
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+
+        gap: 100px;
+
+        width: 100%;
+        padding: 0 20px;
+
+        text-align: center;
+    }
+
+    .scrollLine {
+        font-size: 24px;
+        line-height: 1.8;
+        color: white;
+
+        text-shadow: 3px 3px 0 #333;
+    }
+</style>
+</head>
+
+<body>
+
+    <!-- Centered gibbon -->
+    <img
+        id="gibbon"
+        src="gibbon.gif"
+        alt="gibbon"
+    >
+
+    <!-- Scrolling text -->
+    <div id="scrollContainer">
+        <div id="scrollText">
+
+<div class="scrollLine">DEVELOPERS:</div>
+<div class="scrollLine">Ethan Obasohan</div>
+<div class="scrollLine">Hoa Tran</div>
+<div class="scrollLine">Joshua DelMorel</div>
+<div class="scrollLine">Joseph Fitzpatrick</div>
+
+        </div>
+    </div>
+
+<script>
+'use strict';
+
+/* ==========================================
+   SCROLL SETTINGS
+   ========================================== */
+
+const SCROLL_SPEED = 70; // Pixels per second
+
+const NEXT_PAGE = "main_page.html";
+
+/* ==========================================
+   ELEMENTS
+   ========================================== */
+
+const scrollText = document.getElementById("scrollText");
+
+/* ==========================================
+   SCROLLING ANIMATION
+   ========================================== */
+
+let scrollY = window.innerHeight;
+
+let lastFrame = null;
+
+let finished = false;
+
+function animateScroll(timestamp) {
+
+    if (finished) return;
+
+    if (lastFrame === null) {
+        lastFrame = timestamp;
+    }
+
+    const deltaTime = Math.min(
+        (timestamp - lastFrame) / 1000,
+        0.05
+    );
+
+    lastFrame = timestamp;
+
+    // Move text upward
+    scrollY -= SCROLL_SPEED * deltaTime;
+
+    scrollText.style.top = scrollY + "px";
+
+    // Detect when all text has left the screen
+    const textHeight = scrollText.offsetHeight;
+
+    if (scrollY + textHeight < 0) {
+
+        finished = true;
+
+        window.location.href = NEXT_PAGE;
+
+        return;
+    }
+
+    requestAnimationFrame(animateScroll);
+}
+
+/* ==========================================
+   START
+   ========================================== */
+
+requestAnimationFrame(animateScroll);
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <title>Con Vet Main Page</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            color: rgb(255, 255, 255);
+            background-color: black;
+            font-family: "Press Start 2P", cursive;
+            text-align: center;
+            cursor: url('con_vet_cursor.gif'), auto;
+        }
+
+        #parrot-container {
+            position: absolute;
+            bottom: 300px;
+            left: 390px; 
+        }
+
+        #parrot-container img {
+            width: 700px;
+            height: auto;
+        }
+
+        #vietparrot-container {
+            position: absolute;
+            bottom: 10px;
+            left: 630px; 
+        }
+
+        #vietparrot-container img {
+            width: 200px;
+            height: auto;
+        }
+
+        #vietparrot-container img:hover {
+            transform: scale(1.1);
+        }
+
+        #spanishparrot-container {
+            position: absolute;
+            bottom: -300px;
+            left: 630px; 
+        }
+
+        #spanishparrot-container img {
+            width: 200px;
+            height: auto;
+        }
+
+        #spanishparrot-container img:hover {
+            transform: scale(1.1);
+        }
+
+        #swahiliparrot-container {
+            position: absolute;
+            bottom: -600px;
+            left: 630px; 
+        }
+
+        #swahiliparrot-container img {
+            width: 200px;
+            height: auto;
+        }
+
+        #swahiliparrot-container img:hover {
+            transform: scale(1.1);
+        }
+
+        #hindiparrot-container {
+            position: absolute;
+            bottom: -900px;
+            left: 630px; 
+        }
+
+        #hindiparrot-container img {
+            width: 200px;
+            height: auto;
+        }
+
+        #hindiparrot-container img:hover {
+            transform: scale(1.1);
+        }
+
+        #japaneseparrot-container {
+            position: absolute;
+            bottom: -1200px;
+            left: 630px; 
+        }
+
+        #japaneseparrot-container img {
+            width: 200px;
+            height: auto;
+        }
+
+        #japaneseparrot-container img:hover {
+            transform: scale(1.1);
+        }
+
+        #dictionaryparrot-container {
+            position: absolute;
+            bottom: 450px;
+            left: 1200px; 
+        }
+
+        #dictionaryparrot-container img {
+            width: 200px;
+            height: auto;
+        }
+
+        #dictionaryparrot-container img:hover {
+            transform: scale(1.1);
+        }
+
+        #minigameparrot-container {
+            position: absolute;
+            bottom: 150px;
+            left: 1200px; 
+        }
+
+        #minigameparrot-container img {
+            width: 200px;
+            height: auto;
+        }
+
+        #minigameparrot-container img:hover {
+            transform: scale(1.1);
+        }
+        #logincontainer {
+            position: absolute;
+            bottom: 450px;
+            left: 50px; 
+        }
+        #logincontainer img {
+            width: 200px;
+            height: auto;
+        }
+
+        #logincontainer img:hover {
+            transform: scale(1.1);
+        }
+        #loggedcontainer {
+            position: absolute;
+            bottom: 450px;
+            left: 50px; 
+        }
+        #loggedcontainer img {
+            width: 200px;
+            height: auto;
+        }
+
+        #loggedcontainer img:hover {
+            transform: scale(1.1);
+        }
+        #logmeoutcontainer {
+            position: absolute;
+            bottom: 150px;
+            left: 50px; 
+        }
+        #logmeoutcontainer img {
+            width: 200px;
+            height: auto;
+        }
+
+        #logmeoutcontainer img:hover {
+            transform: scale(1.1);
+        }
+
+        #vietparrot-container,
+        #spanishparrot-container,
+        #swahiliparrot-container,
+        #hindiparrot-container,
+        #dictionaryparrot-container,
+        #minigameparrot-container,
+        #logincontainer,
+        #loggedcontainer,
+        #logmeoutcontainer,
+        #japaneseparrot-container{
+            z-index: 10;
+        }
+
+        #board1-container {
+            position: absolute;
+            bottom: -150px;
+            left: 510px; 
+        }
+
+        #board1-container img {
+            width: 450px;
+            height: auto;
+        }
+
+        #firstboard2-container {
+            position: absolute;
+            bottom: -170px;
+            left: 510px; 
+        }
+
+        #firstboard2-container img {
+            width: 450px;
+            height: auto;
+        }
+
+        #secondboard2-container {
+            position: absolute;
+            bottom: -210px;
+            left: 510px; 
+        }
+
+        #secondboard2-container img {
+            width: 450px;
+            height: auto;
+        }
+
+        #thirdboard2-container {
+            position: absolute;
+            bottom: -500px;
+            left: 510px; 
+        }
+
+        #thirdboard2-container img {
+            width: 450px;
+            height: auto;
+        }
+
+        #fourthboard2-container {
+            position: absolute;
+            bottom: -900px;
+            left: 510px; 
+        }
+
+        #fourthboard2-container img {
+            width: 450px;
+            height: auto;
+        }
+
+        #fourthboard2again-container {
+            position: absolute;
+            bottom: -1250px;
+            left: 510px; 
+        }
+
+        #fourthboard2again-container img {
+            width: 450px;
+            height: auto;
+        }
+
+        #fourthboard2close-container {
+            position: absolute;
+            bottom: -1270px;
+            left: 510px; 
+        }
+
+        #fourthboard2close-container img {
+            width: 450px;
+            height: auto;
+        }
+
+       
+    
+        #secondboard1-container {
+            position: absolute;
+            bottom: 450px;
+            left: 1150px;
+        }
+
+        #secondboard1-container img {
+            width: 300px;
+            height: auto;
+        }
+
+        #fifthboard2-container {
+            position: absolute;
+            bottom: 360px;
+            left: 1150px;
+        }
+
+        #fifthboard2-container img {
+            width: 300px;
+            height: auto;
+        }
+
+        #sixthboard2-container {
+            position: absolute;
+            bottom: 150px;
+            left: 1150px;
+        }
+
+        #sixthboard2-container img {
+            width: 300px;
+            height: auto;
+        }
+
+        #sixthboard2-container {
+            position: absolute;
+            bottom: 150px;
+            left: 1150px;
+        }
+
+        #firstboard3-container {
+            position: absolute;
+            bottom: 100px;
+            left: 1150px;
+        }
+        
+        #firstboard3-container img {
+            width: 300px;
+            height: auto;
+        }
+
+
+       
+        #thirdboard1-container {
+            position: absolute;
+            bottom: 400px;
+            left: 20px; 
+        }
+        #thirdboard1-container img {
+            width: 340px;
+            height: auto;
+        }
+
+        #after1-container {
+            position: absolute;
+            bottom: 360px;
+            left: 20px; 
+        }
+        #after1-container img {
+            width: 340px;
+            height: auto;
+        }
+
+        #after2-container {
+            position: absolute;
+            bottom: 140px;
+            left: 20px; 
+        }
+        #after2-container img {
+            width: 340px;
+            height: auto;
+        }
+
+        #after3-container {
+            position: absolute;
+            bottom: 100px;
+            left: 20px; 
+        }
+        #after3-container img {
+            width: 340px;
+            height: auto;
+        }
+
+    </style>
+</head>
+
+<body>
+    <audio id="bg-music" src="silent.wav" autoplay loop></audio>
+
+    <div id="parrot-container">
+        <img src="mascot_title.gif" alt="Game Mascot Title">
+        <h2>Language</h2>
+    </div>
+
+    <div id="vietparrot-container">
+        <a href="viet_transition.html">
+        <img src="viet_parrot_icon.gif" alt="Game Mascot Title">
+    </a>
+        <h3>Vietnamese</h3>
+    </div>
+
+    <div id="spanishparrot-container">
+        <a href="all_spanish_levels.html">
+        <img src="spanish_parrot_icon.gif" alt="Game Mascot Title">
+    </a>
+        <h3>Spanish</h3>
+    </div>
+
+    <div id="swahiliparrot-container">
+        <a href="swahili_transition.html">
+        <img src="swahili_parrot_icon.gif" alt="Game Mascot Title">
+    </a>
+        <h3>Swahili</h3>
+    </div>
+
+    <div id="hindiparrot-container">
+        <a href="all_hindi_levels.html">
+        <img src="hindi_parrot_icon.gif" alt="Game Mascot Title">
+    </a>
+        <h3>Hindi</h3>
+    </div>
+
+    <div id="dictionaryparrot-container">
+        <a href="dict.html">
+        <img src="reader_parrot.gif" alt="Game Mascot Title">
+    </a>
+        <h3>Dictionary</h3>
+    </div>
+
+    <div id="minigameparrot-container">
+        <a href="minigames.html">
+        <img src="gaming_parrot.gif" alt="Game Mascot Title">
+    </a>
+        <h3>Minigames</h3>
+    </div>
+    
+    <div id="logincontainer">
+        <a href="signup.html">
+        <img src="computer_parrot.gif" alt="Game Mascot Title">
+        </a>
+        <h3>Log In/Sign Up</h3>
+        </div>
+
+    <div id="loggedcontainer" style="display: none;">
+        <a href="account.html">
+        <img id = "userpfp" src="computer_parrot.gif" alt="Game Mascot Title">
+    </a>
+        <h3 id="usernametext"  ></h3>
+    </div>
+
+    <div id = "logmeoutcontainer">
+        <img src="computer_parrot.gif" alt="Game Mascot Title">
+        <h3>Log Out</h3>
+    </div>
+
+    <div id = "board1-container">
+        <img src="board1.png" alt="Game Mascot Title">
+    </div>
+
+    <div id = "firstboard2-container">
+        <img src="board2.png" alt="Game Mascot Title">
+    </div>
+
+    <div id = "secondboard2-container">
+        <img src="board2.png" alt="Game Mascot Title">
+    </div>
+
+    <div id = "thirdboard2-container">
+        <img src="board2.png" alt="Game Mascot Title">
+    </div>
+
+    <div id = "fourthboard2-container">
+        <img src="board2.png" alt="Game Mascot Title">
+    </div>
+
+    <div id = "secondboard1-container">
+        <img src="board1.png" alt="Game Mascot Title">
+    </div>
+
+    <div id = "fifthboard2-container">
+        <img src="board2.png" alt="Game Mascot Title">
+    </div>
+
+    <div id = "sixthboard2-container">
+        <img src="board2.png" alt="Game Mascot Title">
+    </div>
+
+    <div id = "firstboard3-container">
+        <img src="board3.png" alt="Game Mascot Title">
+    </div>
+
+    <div id = "thirdboard1-container">
+        <img src="board1.png" alt="Game Mascot Title">
+    </div>
+
+    <div id = "after1-container">
+        <img src="board2.png" alt="Game Mascot Title">
+    </div>
+
+    <div id = "after2-container">
+        <img src="board2.png" alt="Game Mascot Title">
+    </div>
+
+    <div id = "after3-container">
+        <img src="board3.png" alt="Game Mascot Title">
+    </div>
+
+    <div id = "fourthboard2again-container">
+        <img src="board2.png" alt="Game Mascot Title">
+    </div>
+
+    <div id = "fourthboard2close-container">
+        <img src="board3.png" alt="Game Mascot Title">
+    </div>
+
+    <div id="japaneseparrot-container">
+        <a href="all_jap_levels.html">
+        <img src="japanese_parrot_icon.gif" alt="Game Mascot Title">
+    </a>
+        <h3>Japanese</h3>
+    </div>
+
+</body>
+<script type="text/javascript" src="loginvalidation.js" defer>
+const userAvatar = localStorage.getItem("userAvatar");
+if (userAvatar) {
+    const avatarUser = document.getElementById('userpfp')
+    avatarUser.src = userAvatar;
+}
+
+
+</script>
+
+</html>

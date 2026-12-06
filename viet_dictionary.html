@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <title>Viet Dictionary</title>
+    <style>
+        body {
+            font-family: "Press Start 2P", cursive;
+            color: rgb(255, 255, 255);
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            background-color: #f0f8ff;
+            background-image: url('viet_level_backg.png');
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: center;
+            cursor: url('lantern.png'), auto;
+            overflow-y: hidden;
+        }
+
+        .level-container {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .level {
+            font-size: 24px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .arrows {
+            font-family: "Press Start 2P", cursive;
+            margin: 0 10px;
+            cursor: pointer;
+            font-size: 40px;
+        }
+
+        .level-dropdown {
+            display: none;
+            position: absolute;
+            background-color: black;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            padding: 10px;
+            margin-top: 10px;
+            max-width: 200px;
+        }
+
+        .level-dropdown div {
+            padding: 5px;
+            cursor: pointer;
+        }
+
+        .level-dropdown div:hover {
+            background-color: #ddd;
+        }
+
+        #wordList {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            max-width: 90%;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .word {
+            font-family: "Press Start 2P", cursive;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 170px;
+            height: 66px;
+            padding: 4px;
+            color: white;
+            background-color: #5c4a3d;
+            font-size: 14px;
+            border-radius: 20px;
+            cursor: pointer;
+            text-align: center;
+            transition: background-color 0.3s, transform 0.2s;
+            box-shadow: 0 3px 5px rgba(0, 0, 0, 0.3);
+        }
+
+        .word span {
+            font-size: 11px;
+            margin-top: 4px;
+        }
+
+        .word:hover {
+            background-color: #9e8869;
+            transform: scale(1.05);
+        }
+
+        #goback-container {
+            position: absolute;
+            top: 50px;
+            left: 50px;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        #goback-container img {
+            width: 200px;
+            height: auto;
+            display: block;
+            pointer-events: auto;
+        }
+
+        #goback-container img:hover {
+            transform: scale(1.1);
+        }
+
+        #dictionary-container {
+            position: absolute;
+            bottom: 50px;
+            left: 450px; 
+            z-index: 1;
+        }
+
+        #dictionary-container img {
+            width: 600px;
+            height: auto;
+        }
+
+        #words-container {
+            width: 100%;
+            text-align: center;
+            margin-top: 100px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            z-index: 100;
+            position: relative
+        }
+
+        #words-scroll-wrapper {
+            z-index: 5;
+            position: relative;
+            max-height: 60vh;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-bottom: 100px;
+            margin-top: 120px;
+            margin-bottom: 0;
+            margin-right: 25px;
+            overflow-y: hidden;
+        }
+
+        #nav-buttons {
+            position: fixed;
+            bottom: 20px;
+            left: 49%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 350px;
+            align-items: flex-end;
+            z-index: 999;
+        }
+
+        #nav-buttons img {
+            cursor: pointer;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            margin: 0;
+            padding: 0;
+            transition: transform 0.2s;
+        }
+
+        #nav-buttons img:hover {
+            transform: scale(1.1);
+        }
+
+    </style>
+</head>
+<body>
+    <audio id="bg-music" src="silent.wav" autoplay loop></audio>
+
+    <div id="goback-container">
+        <a href="dict.html">
+            <img src="go_back.gif" alt="Goback">
+        </a>
+        <h3>Go Back</h3>
+    </div>    
+
+    <div id="dictionary-container">
+        <h3 style="margin-left: 120px;">Vietnamese Dictionary</h3>
+        <img src="dictionary(no arrow) (2).gif" alt="Dictionary">
+    </div>
+
+    <div id="nav-buttons">
+        <img src="left_arrow.gif" onclick="prevPage()" alt="Previous">
+        <img src="right_arrow.gif" onclick="nextPage()" alt="Next">
+    </div>
+    
+    <div id="words-scroll-wrapper">
+        <div id="wordList"></div>
+    </div>
+
+    <script>
+        let currentPage = 0;
+
+        const wordPairs = [
+            { viet: "Xin chao", english: "(Hello)" },
+            { viet: "Tam biet", english: "(Goodbye)" },
+            { viet: "Chao buoi sang", english: "(Good morning)" },
+            { viet: "Hen gap lai", english: "(See you)" },
+            { viet: "Xin loi", english: "(Sorry)" },
+            { viet: "Chuc mung", english: "(Congratulations)" },
+            { viet: "Ban khoe khong", english: "(How are you)" },
+            { viet: "Chuc may man", english: "(Good luck)" },
+            { viet: "Toi khoe", english: "(I'm fine)" },
+
+            { viet: "Toi", english: "(I)" },
+            { viet: "Ban", english: "(You)" },
+            { viet: "Anh", english: "(He)" },
+            { viet: "Chi", english: "(She)" },
+            { viet: "Chung toi", english: "(We [exclusive])" },
+            { viet: "Chung ta", english: "(We) [inclusive]" },
+            { viet: "Ho", english: "(They)" },
+            { viet: "Ong", english: "(Older man)" },
+            { viet: "Ba", english: "(Older woman)" },
+            { viet: "Ai", english: "(Who)" },
+
+            { viet: "Bo", english: "(Father)" },
+            { viet: "Me", english: "(Mother)" },
+            { viet: "Anh trai", english: "(Older brother)" },
+            { viet: "Em trai", english: "(Younger brother)" },
+            { viet: "Chi gai", english: "(Older sister)" },
+            { viet: "Em gai", english: "(Younger sister)" },
+            { viet: "Chu", english: "(Uncle)" },
+            { viet: "Di", english: "(Aunt)" },
+            { viet: "Chau", english: "(Grandchild)" },
+
+            { viet: "Con cho", english: "(Dog)" },
+            { viet: "Con meo", english: "(Cat)" },
+            { viet: "Con ca", english: "(Fish)" },
+            { viet: "Con chim", english: "(Bird)" },
+            { viet: "Con ga", english: "(Chicken)" },
+            { viet: "Con bo", english: "(Cow)" },
+            { viet: "Con heo", english: "(Pig)" },
+            { viet: "Con tho", english: "(Rabbit)" },
+            { viet: "Con rua", english: "(Turtle)" },
+            { viet: "Con vit", english: "(Duck)" },
+
+            { viet: "Vui", english: "(Happy)" },
+            { viet: "Buon", english: "(Sad)" },
+            { viet: "Gian", english: "(Angry)" },
+            { viet: "Chan", english: "(Bored)" },
+            { viet: "So", english: "(Scared)" },
+            { viet: "Lo", english: "(Worried)" },
+            { viet: "Thich", english: "(Like)" },
+            { viet: "Yeu", english: "(Love)" },
+            { viet: "Ghet", english: "(Hate)" },
+            { viet: "To mo", english: "(Curious)" },
+
+            { viet: "Mot", english: "(One)" },
+            { viet: "Hai", english: "(Two)" },
+            { viet: "Ba", english: "(Three)" },
+            { viet: "Bon", english: "(Four)" },
+            { viet: "Nam", english: "(Five)" },
+            { viet: "Sau", english: "(Six)" },
+            { viet: "Bay", english: "(Seven)" },
+            { viet: "Tam", english: "(Eight)" },
+            { viet: "Chin", english: "(Nine)" },
+            { viet: "Muoi", english: "(Ten)" },
+
+            { viet: "Nha", english: "(House)" },
+            { viet: "Truong", english: "(School)" },
+            { viet: "Cho", english: "(Market)" },
+            { viet: "Cua hang", english: "(Store)" },
+            { viet: "Sieu thi", english: "(Supermarket)" },
+            { viet: "Cong vien", english: "(Park)" },
+            { viet: "Benh vien", english: "(Hospital)" },
+            { viet: "Nha tho", english: "(Church)" },
+            { viet: "Chua", english: "(Temple)" },
+            { viet: "Nha hang", english: "(Restaurant)" },
+
+            { viet: "Ban", english: "(Table)" },
+            { viet: "Ghe", english: "(Chair)" },
+            { viet: "Giuong", english: "(Bed)" },
+            { viet: "Cua", english: "(Door)" },
+            { viet: "Cua so", english: "(Window)" },
+            { viet: "Den", english: "(Light)" },
+            { viet: "Dien thoai", english: "(Phone)" },
+            { viet: "Tu lanh", english: "(Refrigerator)" },
+            { viet: "May tinh", english: "(Computer)" },
+            { viet: "Sach", english: "(Book)" },
+
+            { viet: "Pho", english: "(Rice)" },
+            { viet: "Banh mi", english: "(Beans)" },
+            { viet: "Com", english: "(Soup)" },
+            { viet: "Com chien", english: "(Fish)" },
+            { viet: "Thit", english: "(Egg)" },
+            { viet: "Ca", english: "(Fruit)" },
+            { viet: "Ga", english: "(Potato)" },
+            { viet: "Nuoc", english: "(Ugali)" },
+            { viet: "Ca phe", english: "(Banana)" },
+            { viet: "Tra", english: "(Lamb)" },
+            ];
+        const wordsPerPageList = Array(Math.ceil(wordPairs.length / 7)).fill(7);
+
+        function renderWords() {
+            const wordList = document.getElementById('wordList');
+            wordList.innerHTML = "";
+            // Get how many words to show on the current page
+            const wordsThisPage = wordsPerPageList[currentPage] || 0;
+
+            // Calculate starting index
+            const start = wordsPerPageList
+                .slice(0, currentPage)
+                .reduce((sum, num) => sum + num, 0);
+            const end = start + wordsThisPage;
+
+            wordPairs.slice(start, end).forEach(pair => {
+                const wordDiv = document.createElement('div');
+                wordDiv.className = "word";
+                wordDiv.innerHTML = `${pair.viet}<br><span>${pair.english}</span>`;
+
+                wordDiv.addEventListener('click', () => {
+                    console.log(`Clicked: ${pair.viet}`);
+                    // ADD AUDIO HERE/REPLACE PRONUNCIATION?
+                });
+                wordList.appendChild(wordDiv);
+            });
+        }
+
+
+function nextPage() {
+    if (currentPage < wordsPerPageList.length - 1) {
+        currentPage++;
+        renderWords();
+    }
+}
+
+function prevPage() {
+    if (currentPage > 0) {
+        currentPage--;
+        renderWords();
+    }
+}
+
+renderWords();
+
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Intro Video</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #000;
+        }
+    </style>
+</head>
+
+<body>
+    <video id="introVideo" width="80%" autoplay muted>
+        <source src="con_vet_intro.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+    </video>
+
+    <audio id="introAudio" autoplay>
+        <source src="silent.wav" type="audio/wav">
+        Your browser does not support the audio tag.
+    </audio>
+
+    <script>
+        const video = document.getElementById('introVideo');
+        const audio = document.getElementById('introAudio');
+
+        // Attempt to play audio after page interaction or load
+        window.addEventListener('load', () => {
+            audio.play().catch(error => console.error("Audio playback failed: ", error));
+        });
+
+        video.onended = function () {
+            window.location.href = 'main_page.html';
+        };
+    </script>
+
+</body>
+
+</html>

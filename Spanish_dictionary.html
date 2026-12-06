@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <title>Spanish Dictionary</title>
+    <style>
+        body {
+            font-family: "Press Start 2P", cursive;
+            color: rgb(255, 255, 255);
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            background-color: #f0f8ff;
+            background-image: url('Spanish_background.png');
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: center;
+            cursor: url('lantern.png'), auto;
+            overflow-y: hidden;
+        }
+
+        .level-container {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .level {
+            font-size: 24px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .arrows {
+            font-family: "Press Start 2P", cursive;
+            margin: 0 10px;
+            cursor: pointer;
+            font-size: 40px;
+        }
+
+        .level-dropdown {
+            display: none;
+            position: absolute;
+            background-color: rgb(255, 255, 255);
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            padding: 10px;
+            margin-top: 10px;
+            max-width: 200px;
+        }
+
+        .level-dropdown div {
+            padding: 5px;
+            cursor: pointer;
+        }
+
+        .level-dropdown div:hover {
+            background-color: #ddd;
+        }
+
+        #wordList {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            max-width: 90%;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .word {
+            font-family: "Press Start 2P", cursive;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 170px;
+            height: 66px;
+            padding: 4px;
+            color: white;
+            background-color: #5c4a3d;
+            font-size: 14px;
+            border-radius: 20px;
+            cursor: pointer;
+            text-align: center;
+            transition: background-color 0.3s, transform 0.2s;
+            box-shadow: 0 3px 5px rgba(0, 0, 0, 0.3);
+        }
+
+        .word span {
+            font-size: 11px;
+            margin-top: 4px;
+        }
+
+        .word:hover {
+            background-color: #9e8869;
+            transform: scale(1.05);
+        }
+
+        #goback-container {
+            position: absolute;
+            top: 50px;
+            left: 50px;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        #goback-container img {
+            width: 200px;
+            height: auto;
+            display: block;
+            pointer-events: auto;
+        }
+
+        #goback-container img:hover {
+            transform: scale(1.1);
+        }
+
+        #dictionary-container {
+            position: absolute;
+            bottom: 50px;
+            left: 450px; 
+            z-index: 1;
+        }
+
+        #dictionary-container img {
+            width: 600px;
+            height: auto;
+        }
+
+        #words-container {
+            width: 100%;
+            text-align: center;
+            margin-top: 100px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            z-index: 100;
+            position: relative
+        }
+
+        #words-scroll-wrapper {
+            z-index: 5;
+            position: relative;
+            max-height: 60vh;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-bottom: 100px;
+            margin-top: 120px;
+            margin-bottom: 0;
+            margin-right: 25px;
+            overflow-y: hidden;
+        }
+
+        #nav-buttons {
+            position: fixed;
+            bottom: 20px;
+            left: 49%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 350px;
+            align-items: flex-end;
+            z-index: 999;
+        }
+
+        #nav-buttons img {
+            cursor: pointer;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            margin: 0;
+            padding: 0;
+            transition: transform 0.2s;
+        }
+
+        #nav-buttons img:hover {
+            transform: scale(1.1);
+        }
+
+    </style>
+</head>
+<body>
+    <audio id="bg-music" src="silent.wav" autoplay loop></audio>
+
+    <div id="goback-container">
+        <a href="dict.html">
+            <img src="go_back.gif" alt="Goback">
+        </a>
+        <h3>Go Back</h3>
+    </div>    
+
+    <div id="dictionary-container">
+        <h3 style="margin-left: 120px;">Spanish Dictionary</h3>
+        <img src="dictionary(no arrow) (2).gif" alt="Dictionary">
+    </div>
+
+    <div id="nav-buttons">
+        <img src="left_arrow.gif" onclick="prevPage()" alt="Previous">
+        <img src="right_arrow.gif" onclick="nextPage()" alt="Next">
+    </div>
+    
+    <div id="words-scroll-wrapper">
+        <div id="wordList"></div>
+    </div>
+
+    <script>
+        let currentPage = 0;
+
+        const wordPairs = [
+            { viet: "Hola", english: "(Hello)" },
+            { viet: "Adios", english: "(Goodbye)" },
+            { viet: "Buenos Dia", english: "(Good morning)" },
+            { viet: "Buenos Tarde", english: "(Good evening)" },
+            { viet: "Buenos Noches", english: "(Good night)" },
+            { viet: "Como Estas", english: "(How are you)" },
+
+            { viet: "Yo", english: "(I/me)" },
+            { viet: "Tu", english: "(You)" },
+            { viet: "Nosotros", english: "(We)" },
+            { viet: "Ellos/Ellas", english: "(They(Boys/Girls))" },
+            { viet: "El", english: "(He)" },
+            { viet: "Ella", english: "(She)" },
+            { viet: "Usted", english: "(You(Formal))" },
+            { viet: "Ustedes", english: "(You all (Formal))" },
+
+            { viet: "Madre", english: "(Mother)" },
+            { viet: "Padre", english: "(Father)" },
+            { viet: "Hermano", english: "(Brother)" },
+            { viet: "Hermana", english: "(Sister)" },
+            { viet: "Tio", english: "(Uncle)" },
+            { viet: "Tia", english: "(Aunt)" },
+            { viet: "Papa", english: "(Grandpa)" },
+            { viet: "Mama", english: "(Grandma)" },
+
+            { viet: "El Pero", english: "(Dog)" },
+            { viet: "El Gato", english: "(Cat)" },
+            { viet: "El Pez", english: "(Fish)" },
+            { viet: "El pájaro", english: "(Bird)" },
+            { viet: "El pollo", english: "(Chicken)" },
+            { viet: "La vaca", english: "(Cow)" },
+            { viet: "El cerdo", english: "(Pig)" },
+            { viet: "El conejo", english: "(Rabbit" },
+            { viet: "La tortuga", english: "(Turtle)" },
+
+            { viet: "Feliz", english: "(Happy)" },
+            { viet: "Triste", english: "(Sad)" },
+            { viet: "Enojado", english: "(Angry)" },
+            { viet: "Aburrido", english: "(Bored)" },
+            { viet: "Emocionado", english: "(Excited)" },
+            { viet: "Miedo", english: "(Scared)" },
+            { viet: "Avergonzado", english: "(Embarrassed)" },
+            { viet: "Deceocionada", english: "(Disappointed)" },
+            { viet: "Agradcido", english: "(Grateful)" },
+            { viet: "Malsano", english: "(Unhealthy)" },
+
+            { viet: "Uno", english: "(One)" },
+            { viet: "Dos", english: "(Two)" },
+            { viet: "Tres", english: "(Three)" },
+            { viet: "Cuatro", english: "(Four)" },
+            { viet: "Cinco", english: "(Five)" },
+            { viet: "Seis", english: "(Six)" },
+            { viet: "Siete", english: "(Seven)" },
+            { viet: "Ocho", english: "(Eight)" },
+            { viet: "Nueve", english: "(Nine)" },
+            { viet: "Diez", english: "(Ten)" },
+
+            { viet: "Casa", english: "(House)" },
+            { viet: "Escuela", english: "(School)" },
+            { viet: "Mercado", english: "(Market)" },
+            { viet: "Parque", english: "(Park)" },
+            { viet: "Hospital", english: "(Hospital)" },
+            { viet: "Iglesia", english: "(Church)" },
+            { viet: "Templo", english: "(Temple)" },
+            { viet: "Cafeteria", english: "(Coffee shop)" },
+
+            { viet: "Mesa", english: "(Table)" },
+            { viet: "Silla", english: "(Chair)" },
+            { viet: "Cama", english: "(Bed)" },
+            { viet: "Puerta", english: "(Door)" },
+            { viet: "Ventana", english: "(Window)" },
+            { viet: "telefono", english: "(Phone)" },
+            { viet: "Computadora", english: "(Computer)" },
+            { viet: "libro", english: "(Book)" },
+            { viet: "luz", english: "(Light)" },
+
+            { viet: "Arroz", english: "(Rice)" },
+            { viet: "Jamón", english: "(Ham)" },
+            { viet: "Carne", english: "(Meat)" },
+            { viet: "Sopa", english: "(soup)" },
+            { viet: "Café", english: "(Coffee)" },
+            { viet: "Agua", english: "(Water)" },
+            { viet: "Vino", english: "(Wine)" },
+            { viet: "Leche", english: "(Milk)" },
+            ];
+        const wordsPerPageList = Array(Math.ceil(wordPairs.length / 7)).fill(7);
+
+        function renderWords() {
+            const wordList = document.getElementById('wordList');
+            wordList.innerHTML = "";
+            // Get how many words to show on the current page
+            const wordsThisPage = wordsPerPageList[currentPage] || 0;
+
+            // Calculate starting index
+            const start = wordsPerPageList
+                .slice(0, currentPage)
+                .reduce((sum, num) => sum + num, 0);
+            const end = start + wordsThisPage;
+
+            wordPairs.slice(start, end).forEach(pair => {
+                const wordDiv = document.createElement('div');
+                wordDiv.className = "word";
+                wordDiv.innerHTML = `${pair.viet}<br><span>${pair.english}</span>`;
+
+                wordDiv.addEventListener('click', () => {
+                    console.log(`Clicked: ${pair.viet}`);
+                    // ADD AUDIO HERE/REPLACE PRONUNCIATION?
+                });
+                wordList.appendChild(wordDiv);
+            });
+        }
+
+
+function nextPage() {
+    if (currentPage < wordsPerPageList.length - 1) {
+        currentPage++;
+        renderWords();
+    }
+}
+
+function prevPage() {
+    if (currentPage > 0) {
+        currentPage--;
+        renderWords();
+    }
+}
+
+renderWords();
+
+    </script>
+
+</body>
+</html>

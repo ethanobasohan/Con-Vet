@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <title>Swahili Levels</title>
+    <style>
+        body {
+            font-family: "Press Start 2P", cursive;
+            color: rgb(255, 255, 255);
+            margin: 0;
+            padding: 0;
+            background-color: #0a0c2a;
+            display: flex;
+            flex-direction: column; 
+            align-items: center;
+            justify-content: flex-start;
+            overflow-y: auto;
+            height: 100vh;
+            position: relative;
+            cursor: url('drum.png'), auto;
+        }
+
+        #banner {
+            width: 50%;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        #banner img {
+            width: 100%; 
+            height: auto;
+        }
+
+        #levels-container {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .level {
+            text-align: center;
+        }
+
+        .level img {
+            width: 150px;
+            height: auto;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .level img:hover {
+            transform: scale(1.1);
+        }
+
+        .level:nth-child(2) { 
+            margin-left: 60px;
+            margin-top: 30px;  
+        }
+
+        .level:nth-child(3) { 
+            margin-left: 120px;
+            margin-top: 30px;  
+        }
+
+        .level:nth-child(4) { 
+            margin-left: 120px;
+            margin-top: 30px;  
+        }
+
+        .level:nth-child(5) { 
+            margin-left: 60px;
+            margin-top: 30px;  
+        }
+
+        .level:nth-child(6) { 
+            margin-top: 30px;  
+        }
+
+        .level:nth-child(7) { 
+            margin-left: -60px;
+            margin-top: 30px;  
+        }
+
+        .level:nth-child(8) { 
+            margin-left: -120px;
+            margin-top: 30px;  
+        }
+
+        .level:nth-child(9) { 
+            margin-left: -120px;
+            margin-top: 30px;  
+        }
+
+        .level:nth-child(10) { 
+            margin-left: -60px;
+            margin-top: 30px;  
+        }
+
+        #parrot-container {
+            position: absolute;
+            bottom: 90px;
+            left: 50px; 
+        }
+
+        #parrot-container img {
+            width: 200px;
+            height: auto;
+        }
+
+        #leopard-container {
+            position: absolute;
+            bottom: 275px;
+            left: 1130px; 
+        }
+
+        #leopard-container img {
+            width: 400px;
+            height: auto;
+        }
+
+        #parrotstick-container {
+            position: absolute;
+            bottom: -7px;
+            left: -95px;  
+        }
+
+        #parrotstick-container img {
+            width: 600px;
+            height: auto;
+        }
+
+        /* Blossom animations */
+        @keyframes fallAndFlip {
+            0% {
+                transform: translateY(-120px) rotate(0deg);
+            }
+            100% {
+                transform: translateY(245vh) rotate(360deg);
+            }
+        }
+
+        .blossom {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            background-image: url('blossom.png'); /* Replace with your blossom image */
+            background-size: cover;
+            animation: fallAndFlip linear infinite;
+        }
+
+        #hornbillstick-container {
+            position: absolute;
+            bottom: 300px;
+            left: 1115px;  
+        }
+
+        #hornbillstick-container img {
+            width: 400px;
+            height: auto;
+        }
+
+        #chameleon-container {
+            position: absolute;
+            bottom: -446px;
+            left: 1100px;  
+        }
+
+        #chameleon-container img {
+            width: 300px;
+            height: auto;
+        }
+
+        #monkeystick-container {
+            position: absolute;
+            bottom: -420px;
+            left: 1115px;  
+        }
+
+        #monkeystick-container img {
+            width: 400px;
+            height: auto;
+        }
+
+
+        #goback-container {
+            position: absolute;
+            bottom: 500px;
+            left: 50px; 
+        }
+
+        #goback-container img {
+            width: 200px;
+            height: auto;
+        }
+
+        #goback-container img:hover {
+            transform: scale(1.1);
+        }
+
+        #pronounce-container {
+            position: absolute;
+            bottom: 550px;
+            left: 1200px; 
+        }
+
+        #pronounce-container img {
+            width: 200px;
+            height: auto;
+        }
+
+        #pronounce-container img:hover {
+            transform: scale(1.1);
+        }
+
+        /* Firefly animation */
+@keyframes flutter {
+    0% {
+        transform: translate(0, 0);
+        opacity: 0.8;
+    }
+    25% {
+        transform: translate(20px, -30px);
+        opacity: 0.6;
+    }
+    50% {
+        transform: translate(-15px, 40px);
+        opacity: 0.9;
+    }
+    75% {
+        transform: translate(10px, -20px);
+        opacity: 0.7;
+    }
+    100% {
+        transform: translate(0, 0);
+        opacity: 0.8;
+    }
+}
+
+.firefly {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    background: url('firefly.png') no-repeat center/contain;
+    pointer-events: none;
+    box-shadow: 0 0 20px 5px limegreen;
+    animation: flutter linear infinite;
+}
+
+/* Boarding */
+
+#board1-container {
+            position: absolute;
+            bottom: -60px;
+            left: 500px; 
+            z-index: -1;
+        }
+
+        #board1-container img {
+            width: 500px;
+            height: auto;
+        }
+
+        #board2-container {
+            position: absolute;
+            bottom: -150px;
+            left: 500px; 
+            z-index: -1;
+        }
+
+        #board2-container img {
+            width: 500px;
+            height: auto;
+        }
+
+        #board3-container {
+            position: absolute;
+            bottom: -650px;
+            left: 500px; 
+            z-index: -1;
+        }
+
+        #board3-container img {
+            width: 500px;
+            height: auto;
+        }
+
+        #board4-container {
+            position: absolute;
+            bottom: -1150px;
+            left: 500px; 
+            z-index: -1;
+        }
+
+        #board4-container img {
+            width: 500px;
+            height: auto;
+        }
+
+        #board5-container {
+            position: absolute;
+            bottom: -1650px;
+            left: 500px; 
+            z-index: -1;
+        }
+
+        #board5-container img {
+            width: 500px;
+            height: auto;
+        }
+
+        #board6-container {
+            position: absolute;
+            bottom: -2000px;
+            left: 500px; 
+            z-index: -1;
+        }
+
+        #board6-container img {
+            width: 500px;
+            height: auto;
+        }
+
+        #board7-container {
+            position: absolute;
+            bottom: -2200px;
+            left: 500px; 
+            z-index: -1;
+        }
+
+        #board7-container img {
+            width: 500px;
+            height: auto;
+        }
+
+        #back3-container {
+            position: absolute;
+            bottom: -2200px;
+            left: -50px; 
+            z-index: -3;
+        }
+
+        #back3-container img {
+            width: 1800px;
+            height: auto;
+        }
+
+    </style>
+</head>
+
+<body>
+    <audio id="bg-music" src="silent.wav" autoplay loop></audio>
+
+    <div id="parrot-container">
+        <img src="drummer_parrot.gif" alt="Game Mascot">
+    </div>
+    
+    <div id="banner">
+        <img src="tanzania_banner_updated.png" alt="Game Levels Banner">
+    </div>
+
+    <div id="leopard-container">
+        <img src="leopard_updated.gif" alt="Game hornbill">
+    </div>
+
+    <div id="parrotstick-container">
+        <img src="stick1.png" alt="Stick">
+    </div>
+
+    <div id="hornbillstick-container">
+        <img src="stick2.png" alt="Stick 2">
+    </div>
+
+    <div id="chameleon-container">
+        <img src="chameleon.gif" alt="Monkey">
+    </div>
+
+    <div id="monkeystick-container">
+        <img src="stick2.png" alt="Monkeystick">
+    </div>
+
+    <div id="goback-container">
+        <a href="main_page.html">
+        <img src="go_back.gif" alt="Goback">
+        </a>
+        <h3>Go Back</h3>
+    </div>
+
+    <div id="pronounce-container">
+        <a href="swahili_pronunciation.html">
+        <img src="pronounce.gif" alt="Pronounce">
+        </a>
+        <h3>Pronunciation</h3>
+    </div>
+
+    <!--Boarding-->
+    <div id = "board1-container">
+        <img src="board1.png" alt="Game Mascot Title">
+    </div>
+
+    <div id = "board2-container">
+        <img src="board2.png" alt="Game Mascot Title">
+    </div>
+
+    <div id = "board3-container">
+        <img src="board2.png" alt="Game Mascot Title">
+    </div>
+
+    <div id = "board4-container">
+        <img src="board2.png" alt="Game Mascot Title">
+    </div>
+
+    <div id = "board5-container">
+        <img src="board2.png" alt="Game Mascot Title">
+    </div>
+
+    <div id = "board6-container">
+        <img src="board2.png" alt="Game Mascot Title">
+    </div>
+
+    <div id = "board7-container">
+        <img src="board3.png" alt="Game Mascot Title">
+    </div>
+
+<!--Levels-->
+    <div id="levels-container">
+        <div class="level">
+            <a href="swahili_level_one.html">
+                <img src="easy_level.png" alt="Level 1">
+            </a>
+            <h3>Level 1</h3>
+        </div>
+        <div class="level">
+            <a href="swahili_level_two.html">
+            <img src="easy_level.png" alt="Level 2">
+        </a>
+        <h3>Level 2</h3>
+        </div>
+        <div class="level">
+            <a href="swahili_level_three.html">
+            <img src="easy_level.png" alt="Level 3">
+        </a>
+        <h3>Level 3</h3>
+        </div>
+        <div class="level">
+            <a href="swahili_level_four.html">
+            <img src="medium_level.png" alt="Level 4">
+        </a>
+        <h3>Level 4</h3>
+        </div>
+        <div class="level">
+            <a href="swahili_level_five.html">
+            <img src="medium_level.png" alt="Level 5">
+        </a>
+        <h3>Level 5</h3>
+        </div>
+        <div class="level">
+            <a href="swahili_level_six.html">
+            <img src="medium_level.png" alt="Level 6">
+        </a>
+        <h3>Level 6</h3>
+        </div>
+        <div class="level">
+            <a href="swahili_level_seven.html">
+            <img src="medium_level.png" alt="Level 7">
+        </a>
+        <h3>Level 7</h3>
+        </div>
+        <div class="level">
+            <a href="swahili_level_eight.html">
+            <img src="hard_level.png" alt="Level 8">
+        </a>
+        <h3>Level 8</h3>
+        </div>
+        <div class="level">
+            <a href="swahili_level_nine.html">
+            <img src="hard_level.png" alt="Level 9">
+        </a>
+        <h3>Level 9</h3>
+        </div>
+        <div class="level">
+            <a href="swahili_level_ten.html">
+            <img src="hard_level.png" alt="Level 10">
+        </a>
+        <h3>Level 10</h3>
+        </div>
+    </div>
+
+    <div id="back3-container">
+        <img src="swahili_main.png" alt="Monkeystick">
+    </div>
+
+    <script>
+        // Firefly effect
+function createFirefly() {
+    const firefly = document.createElement('div');
+    firefly.className = 'firefly';
+    document.body.appendChild(firefly);
+
+    const x = Math.random() * window.innerWidth;
+    const y = Math.random() * document.body.scrollHeight;
+    firefly.style.left = `${x}px`;
+    firefly.style.top = `${y}px`;
+
+    const animationDuration = Math.random() * 8 + 4; // Random duration between 4s and 12s
+    firefly.style.animationDuration = `${animationDuration}s`;
+
+    setTimeout(() => {
+        firefly.remove();
+    }, animationDuration * 1000);
+}
+
+setInterval(createFirefly, 500);
+
+    </script>
+</body>
+</html>

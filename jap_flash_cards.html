@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <title>Japanese Flashcards</title>
+  <style>
+    body {
+      font-family: "Press Start 2P", cursive;
+      background: #f0f8ff;
+      background-image: url('jap_level_backg.png');
+      background-repeat: no-repeat;
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+      cursor: url('drum.png'), auto;
+    }
+    .card {
+      background: white;
+      border-radius: 12px;
+      padding: 30px;
+      text-align: center;
+      box-shadow: 0 0 15px rgba(255, 255, 255, 0.1);
+      max-width: 400px;
+      width: 100%;
+    }
+    .word {
+      font-size: 24px;
+      margin-bottom: 20px;
+    }
+    button {
+      padding: 10px 20px;
+      margin: 5px;
+      border: none;
+      border-radius: 8px;
+      background: #0077cc;
+      color: white;
+      font-size: 16px;
+      font-family: "Press Start 2P", cursive;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #005fa3;
+    }
+
+        #goback-container {
+            position: absolute;
+            bottom: 500px;
+            left: 50px; 
+        }
+
+        #goback-container img {
+            width: 200px;
+            height: auto;
+        }
+
+        #goback-container img:hover {
+            transform: scale(1.1);
+        }
+
+        #springbok-container {
+    position: absolute;
+    bottom: -400px; /* Start off-screen */
+    left: 10px; /* Initial position */
+    width: 400px;
+  }
+
+  #springbok {
+    width: 200px;
+    height: auto;
+    position: relative;
+  }
+
+  </style>
+</head>
+<body>
+    <audio id="bg-music" src="silent.wav" autoplay loop></audio>
+
+
+  <div class="card">
+    <div class="word" id="englishWord">Loading...</div>
+    <div class="word" id="swahiliWord" style="color: gray;">(Hidden)</div>
+    <button onclick="showAnswer()">Show Translation</button>
+    <button onclick="nextCard()">Next Word</button>
+  </div>
+
+  <div id="goback-container">
+    <a href="flashcards.html">
+    <img src="go_back.gif" alt="Goback">
+    </a>
+    <h3>Go Back</h3>
+</div>
+
+  <script>
+    const words = [
+      { en: "Hello", sw: "Konnichiwa" },
+      { en: "Goodbye", sw: "Jaa nee" },
+      { en: "Good morning", sw: "Ohayou" },
+      { en: "Good evening", sw: "Konbanwa" },
+      { en: "Good night", sw: "Oyasumi" },
+      { en: "How are you", sw: "Gonki" },
+      { en: "I/me", sw: "Watashi" },
+      { en: "You", sw: "Kimi" },
+      { en: "You (male)", sw: "Anta" },
+      { en: "We", sw: "Watashitachiha" },
+      { en: "They", sw: "Karera wa" },
+      { en: "He", sw: "Kare" },
+      { en: "She", sw: "Kanojo" },
+      { en: "Our", sw: "Watashitachi no" },
+      { en: "It", sw: "Sore" },
+      { en: "Mom", sw: "Okaasan" },
+      { en: "Dad", sw: "Otousan" },
+      { en: "Older Brother", sw: "Oniisan" },
+      { en: "Younger Brother", sw: "Otouto" },
+      { en: "Sister", sw: "Imouto" },
+      { en: "Older Sister", sw: "Oneesan" },
+      { en: "Uncle", sw: "Ojisan" },
+      { en: "Aunt", sw: "Obasan" },
+      { en: "Grandpa", sw: "Ojiisan" },
+      { en: "Grandma", sw: "Obaasan" },
+      { en: "Dog", sw: "Inu" },
+      { en: "Cat", sw: "Neko" },
+      { en: "Fish", sw: "Sokana" },
+      { en: "Bird", sw: "Tori" },
+      { en: "Chicken", sw: "Niwatori" },
+      { en: "Cow", sw: "Ushi" },
+      { en: "Pig", sw: "Buta" },
+      { en: "Rabbit", sw: "Usagi" },
+      { en: "Turtle", sw: "Kame" },
+      { en: "Ahiru", sw: "Duck" },
+      { en: "Happy", sw: "Ureshii" },
+      { en: "Sad", sw: "Kanashii" },
+      { en: "Angry", sw: "Mukatsuku" },
+      { en: "Bored", sw: "Taikutsu" },
+      { en: "Excited", sw: "Kowagatta" },
+      { en: "Scared", sw: "Kowai" },
+      { en: "Shameful", sw: "Hazukashī" },
+      { en: "Disappointed", sw: "Zan'nendatta" },
+      { en: "Grateful", sw: "Arigatai" },
+      { en: "Unhealthy", sw: "Fukenkō" },
+      { en: "One", sw: "Ichi" },
+      { en: "Two", sw: "Ni" },
+      { en: "Three", sw: "San" },
+      { en: "Four", sw: "Yon" },
+      { en: "Five", sw: "Go" },
+      { en: "Six", sw: "Noku" },
+      { en: "Seven", sw: "Nana" },
+      { en: "Eight", sw: "Nachi" },
+      { en: "Nine", sw: "Kyuu" },
+      { en: "Ten", sw: "Juu" },
+      { en: "House", sw: "Ie" },
+      { en: "School", sw: "Gakkou" },
+      { en: "Market", sw: "Ichiba" },
+      { en: "Park", sw: "Kouen" },
+      { en: "Church", sw: "Kyoukai" },
+      { en: "Restaurant", sw: "Resutoran" },
+      { en: "City", sw: "Ichi" },
+      { en: "Hospital", sw: "Byouin" },
+      { en: "Forest", sw: "Mori" },
+      { en: "Village", sw: "Mura" },
+      { en: "Table", sw: "Teeburu" },
+      { en: "Chair", sw: "Isu" },
+      { en: "Bed", sw: "Beddo" },
+      { en: "Door", sw: "Doa" },
+      { en: "Window", sw: "Mado" },
+      { en: "Phone", sw: "Keitai" },
+      { en: "Computer", sw: "Pasokon" },
+      { en: "Book", sw: "Hon" },
+      { en: "Cup", sw: "Kappu" },
+      { en: "Bowl", sw: "Bōru" },
+      { en: "Rice", sw: "Gohan" },
+      { en: "Sanpuuki", sw: "Fan" },
+      { en: "Sakana", sw: "Fish" },
+      { en: "Fo", sw: "Pho" },
+      { en: "Banh mi", sw: "Banmi" },
+      { en: "Fried Rice", sw: "Chaahan" },
+      { en: "Meat", sw: "Niku" },
+      { en: "Fish", sw: "Sakana" },
+      { en: "Chicken", sw: "Toriniku" },
+      { en: "Water", sw: "Mizu" },
+      { en: "Coffee", sw: "Koohii" }
+    ];
+
+    let currentIndex = 0;
+
+    function shuffle(array) {
+      for (let i = array.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];
+      }
+    }
+
+    shuffle(words);
+
+    function displayCard() {
+      document.getElementById("englishWord").textContent = words[currentIndex].en;
+      document.getElementById("swahiliWord").textContent = "(Hidden)";
+    }
+
+    function showAnswer() {
+      document.getElementById("swahiliWord").textContent = words[currentIndex].sw;
+    }
+
+    function nextCard() {
+      currentIndex = (currentIndex + 1) % words.length;
+      displayCard();
+    }
+
+    displayCard();
+
+    //springbok code:
+    function springbokJump() {
+  const springbok = document.getElementById("springbok-container");
+  let leftPosition = Math.random() * (window.innerWidth - 400); // Random X position
+  springbok.style.left = `${leftPosition}px`;
+
+  // Animate the springbok
+  springbok.style.transition = "bottom 0.8s ease-out, left 0.8s linear";
+  springbok.style.bottom = "800px"; // Jump height
+
+  setTimeout(() => {
+    springbok.style.bottom = "-400px"; // Falls back down
+  }, 800);
+}
+
+// Make the springbok jump every few seconds
+setInterval(springbokJump, Math.random() * 3000 + 1500); // Jumps every 3-8 seconds randomly
+
+setTimeout(() => {
+  springbok.style.bottom = "-400px"; // Falls back down
+  springbok.style.left = `${leftPosition + 50}px`; // Moves slightly forward
+}, 800);
+  </script>
+</body>
+</html>

@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <title>Pronunciation</title>
+    <style>
+        body {
+            font-family: "Press Start 2P", cursive;
+            color: rgb(255, 255, 255);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            background-color: #f0f8ff;
+            background-image: url('viet_level_backg.png');
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: center;
+            cursor: url('lantern.png'), auto;
+            overflow-y: auto;
+        }
+
+        #question-container {
+            width: 90%;
+            text-align: center;
+            margin-top: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .level-container {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .level {
+            font-size: 24px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .arrows {
+            font-family: "Press Start 2P", cursive;
+            margin: 0 10px;
+            cursor: pointer;
+            font-size: 40px;
+        }
+
+        .level-dropdown {
+            display: none;
+            position: absolute;
+            background-color: black;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            padding: 10px;
+            margin-top: 10px;
+            max-width: 200px;
+        }
+
+        .level-dropdown div {
+            padding: 5px;
+            cursor: pointer;
+        }
+
+        .level-dropdown div:hover {
+            background-color: #ddd;
+        }
+
+        #wordList {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 20px;
+            width: 100%;
+            max-width: 800px;
+            margin: auto;
+            text-align: center;
+        }
+
+        .word {
+            font-family: "Press Start 2P", cursive;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 120px;
+            height: 60px;
+            background-color: #865643;
+            color: white;
+            font-size: 18px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+
+        .word:hover {
+            background-color: #9e8869;
+            transform: scale(1.1);
+        }
+
+        #goback-container {
+            position: absolute;
+            bottom: 500px;
+            left: 50px; 
+        }
+
+        #goback-container img {
+            width: 200px;
+            height: auto;
+        }
+
+        #goback-container img:hover {
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+<body>
+    <audio id="bg-music" src="silent.wav" autoplay loop></audio>
+
+    <div id="question-container">
+        <div class="level-container">
+            <span class="arrows" id="prevLevel">&#8592;</span> <!-- Left Arrow -->
+            <div class="level" id="level" onclick="toggleDropdown()">Level 1</div> <!-- Clickable level name -->
+            <span class="arrows" id="nextLevel">&#8594;</span> <!-- Right Arrow -->
+        </div>
+
+        <div id="levelDropdown" class="level-dropdown">
+            <!-- Dropdown menu populated here -->
+        </div>
+
+        <h2 class="question">Click for Pronunciation</h2>
+        <div id="wordList"></div>
+        <audio id="audio"></audio>
+    </div>
+
+    <div id="goback-container">
+        <a href="all_viet_levels.html">
+        <img src="go_back.gif" alt="Goback">
+        </a>
+        <h3>Go Back</h3>
+    </div>
+
+    <script>
+        // Array of levels with words and their corresponding audio files
+        const levels = [
+            [ // Level 1
+                { word: "Xin chao", audio: "viet_sounds/one/xin chao.mp3" },
+                { word: "Chao buoi sang", audio: "viet_sounds/one/chao buoi sang.mp3" },
+                { word: "Tam biet", audio: "viet_sounds/one/tam biet.mp3" },
+                { word: "Hen gap lai", audio: "viet_sounds/one/hen gap lai.mp3" },
+                { word: "Cam on", audio: "viet_sounds/one/cam on.mp3" },
+                { word: "Xin loi", audio: "viet_sounds/one/xin loi.mp3" },
+                { word: "Chuc mung", audio: "viet_sounds/one/chuc mung.mp3" },
+                { word: "Ban khoe khong", audio: "viet_sounds/one/ban khoe khong.mp3" },
+                { word: "Chuc may man", audio: "viet_sounds/one/chuc may man.mp3" },
+                { word: "Toi khoe", audio: "viet_sounds/one/toi khoe.mp3" }
+            ],
+            [ // Level 2
+                { word: "Toi", audio: "viet_sounds/two/toi.mp3" },
+                { word: "Ban", audio: "viet_sounds/two/ban.mp3" },
+                { word: "Anh", audio: "viet_sounds/two/anh.mp3" },
+                { word: "Chi", audio: "viet_sounds/two/chi.mp3" },
+                { word: "Chung ta", audio: "viet_sounds/two/chung ta.mp3" },
+                { word: "Chung toi", audio: "viet_sounds/two/chung toi.mp3" },
+                { word: "Ho", audio: "viet_sounds/two/ho.mp3" },
+                { word: "Ong", audio: "viet_sounds/two/ong.mp3" },
+                { word: "Ba", audio: "viet_sounds/two/ba.mp3" },
+                { word: "Ai", audio: "viet_sounds/two/ai.mp3" }
+            ],
+            [ // Level 3
+                { word: "Bo", audio: "viet_sounds/three/bo.mp3" },
+                { word: "Me", audio: "viet_sounds/three/me.mp3" },
+                { word: "Anh trai", audio: "viet_sounds/three/anh trai.mp3" },
+                { word: "Em trai", audio: "viet_sounds/three/em trai.mp3" },
+                { word: "Chi gai", audio: "viet_sounds/three/chi gai.mp3" },
+                { word: "Em gai", audio: "viet_sounds/three/em gai.mp3" },
+                { word: "Chu", audio: "viet_sounds/three/chu.mp3" },
+                { word: "Di", audio: "viet_sounds/three/di.mp3" },
+                { word: "Chau", audio: "viet_sounds/three/chau.mp3" },
+                { word: "Bac", audio: "viet_sounds/three/bac.mp3" }
+            ],
+            [ // Level 4
+                { word: "Con cho", audio: "viet_sounds/four/con cho.mp3" },
+                { word: "Con meo", audio: "viet_sounds/four/con meo.mp3" },
+                { word: "Con ca", audio: "viet_sounds/four/con ca.mp3" },
+                { word: "Con chim", audio: "viet_sounds/four/con chim.mp3" },
+                { word: "Con ga", audio: "viet_sounds/four/con ga.mp3" },
+                { word: "Con bo", audio: "viet_sounds/four/con bo.mp3" },
+                { word: "Con heo", audio: "viet_sounds/four/con heo.mp3" },
+                { word: "Con tho", audio: "viet_sounds/four/con tho.mp3" },
+                { word: "Con rua", audio: "viet_sounds/four/con rua.mp3" },
+                { word: "Con vit", audio: "viet_sounds/four/con vit.mp3" }
+            ],
+            [ // Level 5
+                { word: "Vui", audio: "viet_sounds/five/vui.mp3" },
+                { word: "Buon", audio: "viet_sounds/five/buon.mp3" },
+                { word: "So", audio: "viet_sounds/five/so.mp3" },
+                { word: "Lo", audio: "viet_sounds/five/lo.mp3" },
+                { word: "Gian", audio: "viet_sounds/five/gian.mp3" },
+                { word: "Thich", audio: "viet_sounds/five/thich.mp3" },
+                { word: "Yeu", audio: "viet_sounds/five/yeu.mp3" },
+                { word: "Ghet", audio: "viet_sounds/five/ghet.mp3" },
+                { word: "Chan", audio: "viet_sounds/five/chan.mp3" },
+                { word: "To mo", audio: "viet_sounds/five/to mo.mp3" }
+            ],
+            [ // Level 6
+                { word: "Mot", audio: "viet_sounds/six/mot.mp3" },
+                { word: "Hai", audio: "viet_sounds/six/hai.mp3" },
+                { word: "Ba", audio: "viet_sounds/six/ba.mp3" },
+                { word: "Bon", audio: "viet_sounds/six/bon.mp3" },
+                { word: "Nam", audio: "viet_sounds/six/nam.mp3" },
+                { word: "Sau", audio: "viet_sounds/six/sau.mp3" },
+                { word: "Bay", audio: "viet_sounds/six/bay.mp3" },
+                { word: "Tam", audio: "viet_sounds/six/tam.mp3" },
+                { word: "Chin", audio: "viet_sounds/six/chin.mp3" },
+                { word: "Muoi", audio: "viet_sounds/six/muoi.mp3" }
+            ],
+            [ // Level 7
+                { word: "Nha", audio: "viet_sounds/seven/nha.mp3" },
+                { word: "Truong hoc", audio: "viet_sounds/seven/truong hoc.mp3" },
+                { word: "Cho", audio: "viet_sounds/seven/cho.mp3" },
+                { word: "Cua hang", audio: "viet_sounds/seven/cua hang.mp3" },
+                { word: "Sieu thi", audio: "viet_sounds/seven/sieu thi.mp3" },
+                { word: "Cong vien", audio: "viet_sounds/seven/cong vien.mp3" },
+                { word: "Benh vien", audio: "viet_sounds/seven/benh vien.mp3" },
+                { word: "Nha tho", audio: "viet_sounds/seven/nha tho.mp3" },
+                { word: "Chua", audio: "viet_sounds/seven/chua.mp3" },
+                { word: "Nha hang", audio: "viet_sounds/seven/nha hang.mp3" }
+            ],
+            [ // Level 8
+                { word: "Ban", audio: "viet_sounds/eight/ban.mp3" },
+                { word: "Ghe", audio: "viet_sounds/eight/ghe.mp3" },
+                { word: "Giuong", audio: "viet_sounds/eight/giuong.mp3" },
+                { word: "Cua", audio: "viet_sounds/eight/cua.mp3" },
+                { word: "Cua so", audio: "viet_sounds/eight/cua so.mp3" },
+                { word: "Den", audio: "viet_sounds/eight/den.mp3" },
+                { word: "Dien thoai", audio: "viet_sounds/eight/dien thoai.mp3" },
+                { word: "Tu lanh", audio: "viet_sounds/eight/tu lanh.mp3" },
+                { word: "May tinh", audio: "viet_sounds/eight/may tinh.mp3" },
+                { word: "Sach", audio: "viet_sounds/eight/sach.mp3" }
+            ],
+            [ // Level 9
+                { word: "Pho", audio: "viet_sounds/nine/pho.mp3" },
+                { word: "Banh mi", audio: "viet_sounds/nine/banh mi.mp3" },
+                { word: "Com", audio: "viet_sounds/nine/com.mp3" },
+                { word: "Com chien", audio: "viet_sounds/nine/com chien.mp3" },
+                { word: "Thit", audio: "viet_sounds/nine/thit.mp3" },
+                { word: "Ca", audio: "viet_sounds/nine/ca.mp3" },
+                { word: "Ga", audio: "viet_sounds/nine/ga.mp3" },
+                { word: "Nuoc", audio: "viet_sounds/nine/nuoc.mp3" },
+                { word: "Ca Phe", audio: "viet_sounds/nine/ca phe.mp3" },
+                { word: "Tra", audio: "viet_sounds/nine/tra.mp3" }
+            ],
+        ];
+
+        let currentLevel = 1;
+        const totalLevels = levels.length; // Dynamic number of levels based on the array length
+
+        // Function to load words for the current level
+        function loadWords() {
+            let wordList = document.getElementById("wordList");
+            wordList.innerHTML = ''; // Clear previous words
+            // Get the words for the current level
+            let wordsForLevel = levels[currentLevel - 1]; // Subtract 1 because array is 0-indexed
+
+            wordsForLevel.forEach(item => {
+                let wordElement = document.createElement("div");
+                wordElement.className = "word";
+                wordElement.textContent = item.word;
+                wordElement.onclick = () => playSound(item.audio);
+                wordList.appendChild(wordElement);
+            });
+
+            document.getElementById("level").textContent = `Level ${currentLevel}`;
+        }
+
+        // Play the mp3
+        function playSound(audioPath) {
+            let audio = document.getElementById("audio");
+            audio.src = audioPath;
+            audio.play();
+        }
+
+        // Show the level dropdown
+        function toggleDropdown() {
+            let dropdown = document.getElementById("levelDropdown");
+            dropdown.style.display = dropdown.style.display === "none" || dropdown.style.display === "" ? "block" : "none";
+            populateDropdown();
+        }
+
+        // Populate the dropdown with level options
+        function populateDropdown() {
+            let dropdown = document.getElementById("levelDropdown");
+            dropdown.innerHTML = ''; // Clear existing dropdown content
+
+            for (let i = 1; i <= totalLevels; i++) {
+                let levelOption = document.createElement("div");
+                levelOption.textContent = `Level ${i}`;
+                levelOption.onclick = () => changeLevel(i);
+                dropdown.appendChild(levelOption);
+            }
+        }
+
+        // Change the current level and load the words
+        function changeLevel(level) {
+            currentLevel = level;
+            loadWords();
+            document.getElementById("levelDropdown").style.display = "none";
+        }
+
+        // Go to the next level
+        function nextLevel() {
+            if (currentLevel < totalLevels) {
+                currentLevel++;
+                loadWords();
+            }
+        }
+
+        // Go to the previous level
+        function prevLevel() {
+            if (currentLevel > 1) {
+                currentLevel--;
+                loadWords();
+            }
+        }
+
+        // Add event listeners for navigation arrows
+        document.getElementById("nextLevel").onclick = nextLevel;
+        document.getElementById("prevLevel").onclick = prevLevel;
+
+        // Load words when the page is loaded
+        window.onload = loadWords;
+    </script>
+
+</body>
+</html>

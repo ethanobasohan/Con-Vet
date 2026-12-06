@@ -1,0 +1,82 @@
+<!-- need to change names eventually of login/signup pages since they are reversed-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <script type="text/javascript" src="loginvalidation.js" defer></script>
+    <Title>Log In</Title>
+</head>  
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: 'Press Start 2P', cursive;
+        background-color: #f0f0f0; /* optional */
+    }
+
+    .wrapper {
+        text-align: center;
+        background: white;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+    }
+
+    input {
+        display: block;
+        margin: 10px auto;
+        padding: 10px;
+        width: 250px;
+        font-family: 'Press Start 2P', cursive;
+    }
+
+    button {
+        margin-top: 15px;
+        padding: 10px 20px;
+        font-family: 'Press Start 2P', cursive;
+        cursor: pointer;
+    }
+
+    #scaredbird-container {
+            position: absolute;
+            bottom: 260px;
+            left: -10px; 
+        }
+
+        #scaredbird-container img {
+            width: 500px;
+            height: auto;
+        }
+
+        #scaredbird-container h3 {
+        margin-left: 120px;
+    }
+</style>
+<body>
+    <audio id="bg-music" src="silent.wav" autoplay loop></audio>
+    <p id="errormessage"></p>
+    <div class="wrapper">
+        <h1>Log in</h1>
+        <form id ="loginform">
+            <div>
+                <input type ="text" name="Username" id="usernameinput" placeholder="Username" >
+            </div>
+            <div>
+                <input type ="password" name="password" id="passwordinput" placeholder="password">
+            </div>
+            <button type="submit">Log In</button>
+        </form>
+        <p>New here? <a href="signup.html">Create an Account</a></p>
+    </div>
+
+    <div id="scaredbird-container">
+        <h3>Already a Member?</h3>
+        <img src="registration.gif" alt="Game Mascot Title">
+    </div>
+</body>
+</html>

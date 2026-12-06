@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <title>Vietnamese Pronouns</title>
+  <style>
+  body {
+    font-family: "Press Start 2P", cursive;
+    color: rgb(0, 0, 0);
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    background-color: #f0f8ff;
+    background-image: url('savanna.png');
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    cursor: url('drum.png'), auto;
+  }
+
+  #parrot-container {
+    width: 30%;
+    text-align: center;
+  }
+
+  #question-container {
+    width: 70%;
+    padding: 20px;
+    bottom: 185px;
+    left: -50px;
+  }
+
+  img {
+    width: 200px;
+    height: auto;
+  }
+
+  .question {
+    margin-bottom: 20px;
+  }
+
+  .options button {
+    display: block;
+    margin: 10px 0;
+    padding: 10px;
+    font-size: 16px;
+    cursor: pointer;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-family: "Press Start 2P", cursive;
+  }
+
+  .summary {
+    display: none;
+    text-align: center;
+  }
+
+  .star-container img {
+    width: 50px;
+    margin: 5px;
+  }
+
+ #parrotstick-container {
+  position: absolute;
+  bottom: 210px;
+  left: -130px;  
+  }
+
+#parrotstick-container img {
+  width: 600px;
+  height: auto;
+  }
+
+  #springbok-container {
+    position: absolute;
+    bottom: -400px; /* Start off-screen */
+    left: 10px; /* Initial position */
+    width: 400px;
+  }
+
+  #springbok {
+    width: 400px;
+    height: auto;
+    position: relative;
+  }
+
+  #goback-container {
+            position: absolute;
+            bottom: 500px;
+            left: 50px; 
+        }
+
+  #goback-container img {
+            width: 200px;
+            height: auto;
+        }
+
+        #goback-container img:hover {
+            transform: scale(1.1);
+        }
+
+</style>
+
+</head>
+<body>
+  <audio id="bg-music" src="silent.wav" autoplay loop></audio>
+  <div id="parrot-container">
+    <img id="parrot" src="soccer_parrot.gif" alt="Parrot">
+  </div>
+
+  <div id="question-container">
+    <div id="quiz">
+      <div id="question" class="question"></div>
+      <div id="options" class="options"></div>
+    </div>
+
+    <div id="parrotstick-container">
+      <img src="stick1.png" alt="Stick">
+  </div>
+
+    <div id="summary" class="summary">
+      <div id="star-container" class="star-container"></div>
+      <div id="parrot-summary"></div>
+    </div>
+  </div>
+
+  <div id="springbok-container">
+    <img id="springbok" src="springbok.gif" alt="Springbok">
+  </div>
+
+  <div id="goback-container">
+    <a href="all_swahili_levels.html">
+    <img src="go_back.gif" alt="Goback">
+    </a>
+    <h3>Go Back</h3>
+</div>
+
+  <script>
+    const questions = [
+    { q: "One means", options: ["Moja", "Mbili", "Tatu", "Nne"], answer: "Moja" },
+    { q: "Two means", options: ["Moja", "Mbili", "Tatu", "Nne"], answer: "Mbili" },
+    { q: "Three means", options: ["Tatu", "Nne", "Tano", "Sita"], answer: "Tatu" },
+    { q: "Four means", options: ["Nne", "Tano", "Sita", "Saba"], answer: "Nne" },
+    { q: "Five means", options: ["Tano", "Sita", "Saba", "Nane"], answer: "Tano" },
+    { q: "Six means", options: ["Sita", "Saba", "Nane", "Tisa"], answer: "Sita" },
+    { q: "How do you say 'One' in Swahili?", type: "input", placeholder: "___", answer: ["Moja", "moja"] },
+    { q: "How do you say 'Two' in Swahili?", type: "input", placeholder: "___", answer: ["Mbili", "mbili"] },
+    { q: "How do you say 'Three' in Swahili?", type: "input", placeholder: "___", answer: ["Tatu", "tatu"] },
+    { q: "How do you say 'Four' in Swahili?", type: "input", placeholder: "___", answer: ["Nne", "nne"] }
+
+];
+
+
+    let currentQuestion = 0;
+    let score = 0;
+
+    const parrot = document.getElementById("parrot");
+    const questionDiv = document.getElementById("question");
+    const optionsDiv = document.getElementById("options");
+    const summaryDiv = document.getElementById("summary");
+    const starContainer = document.getElementById("star-container");
+
+    function loadQuestion() {
+      const q = questions[currentQuestion];
+      questionDiv.textContent = q.q;
+      optionsDiv.innerHTML = "";
+
+      if (q.type === "input") {
+        const input = document.createElement("input");
+        input.placeholder = q.placeholder;
+        const submitButton = document.createElement("button");
+        submitButton.textContent = "Submit";
+        submitButton.onclick = () => checkAnswer(input.value);
+        optionsDiv.appendChild(input);
+        optionsDiv.appendChild(submitButton);
+      } else {
+        q.options.forEach(option => {
+          const button = document.createElement("button");
+          button.textContent = option;
+          button.onclick = () => checkAnswer(option);
+          optionsDiv.appendChild(button);
+        });
+      }
+    }
+
+    function checkAnswer(answer) {
+      const q = questions[currentQuestion];
+      const isCorrect = Array.isArray(q.answer) ? q.answer.includes(answer) : answer === q.answer;
+
+      if (isCorrect) {
+        score++;
+        parrot.src = "happy_swahili_parrot.gif";
+
+        // Play the correct sound effect
+        const correctSound = new Audio("silent.wav");
+        correctSound.play();
+      } else {
+        parrot.src = "angry_swahili_parrot.gif";
+
+        // Play the wrong sound effect
+        const wrongSound = new Audio("silent.wav");
+        wrongSound.play();
+      }
+
+      currentQuestion++;
+      if (currentQuestion < questions.length) {
+        setTimeout(() => {
+          parrot.src = "soccer_parrot.gif";
+          loadQuestion();
+        }, 1000);
+      } else {
+        showSummary();
+      }
+    }
+
+    function showSummary() {
+      document.getElementById("quiz").style.display = "none";
+      summaryDiv.style.display = "block";
+      starContainer.innerHTML = "";
+
+      let starCount = 0;
+      if (score >= 8) starCount = 5;
+      else if (score >= 5) starCount = 3;
+      else starCount = 1;
+
+      for (let i = 0; i < starCount; i++) {
+        const star = document.createElement("img");
+        star.src = "parrot_star.gif";
+        starContainer.appendChild(star);
+      }
+
+      const summaryParrot = document.createElement("img");
+      summaryParrot.src = score >= 5 ? "swahili_congrats.gif" : "seriously_swahili.gif";
+      const message = document.createElement("p");
+      message.textContent = score >= 5 ? "Congrats!" : "Try harder!";
+      summaryDiv.appendChild(summaryParrot);
+      summaryDiv.appendChild(message);
+    }
+
+    loadQuestion();
+
+    //springbok code:
+    function springbokJump() {
+  const springbok = document.getElementById("springbok-container");
+  let leftPosition = Math.random() * (window.innerWidth - 400); // Random X position
+  springbok.style.left = `${leftPosition}px`;
+
+  // Animate the springbok
+  springbok.style.transition = "bottom 0.8s ease-out, left 0.8s linear";
+  springbok.style.bottom = "800px"; // Jump height
+
+  setTimeout(() => {
+    springbok.style.bottom = "-400px"; // Falls back down
+  }, 800);
+}
+
+// Make the springbok jump every few seconds
+setInterval(springbokJump, Math.random() * 3000 + 1500); // Jumps every 3-8 seconds randomly
+
+setTimeout(() => {
+  springbok.style.bottom = "-400px"; // Falls back down
+  springbok.style.left = `${leftPosition + 50}px`; // Moves slightly forward
+}, 800);
+  </script>
+</body>
+</html>

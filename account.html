@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <script type="text/javascript" src="loginvalidation.js" defer></script>
+    <Title>Account</Title>
+</head>  
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: 'Press Start 2P', cursive;
+        background-color: #f0f0f0; /* optional */
+    }
+
+    .wrapper {
+        text-align: center;
+        background: white;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+    }
+
+    input {
+        display: block;
+        margin: 10px auto;
+        padding: 10px;
+        width: 250px;
+        font-family: 'Press Start 2P', cursive;
+    }
+
+    button {
+        margin-top: 15px;
+        padding: 10px 20px;
+        font-family: 'Press Start 2P', cursive;
+        cursor: pointer;
+    }
+#choices {
+  margin: 30px;
+  display: flex;
+  gap: 5px;
+  justify-content: center;
+}
+
+#choices img {
+  width: 150px;
+  border: 5px solid black;
+  cursor: pointer;
+}
+#choices img.selected {
+  border: 5px solid blue;
+}
+#goback-container {
+            position: absolute;
+            bottom: 500px;
+            left: 50px; 
+        }
+
+        #goback-container img {
+            width: 200px;
+            height: auto;
+        }
+
+        #goback-container img:hover {
+            transform: scale(1.1);
+        }
+
+</style>
+<body>
+    <div>
+<h1 id="usernametext"></h1>
+<h1>Choose your profile picture</H1>
+</div>
+<div id="goback-container">
+    <a href="main_page.html">
+    <img src="go_back.gif" alt="Goback">
+    </a>
+    <h3>Go Back</h3>
+</div>
+<div id="choices">
+    <img src="Viet_Icon.gif" alt="Avatar 1" id="vietpfp">
+    <img src="Swahili_Icon.gif" alt="Avatar 2" id="swahilipfp">
+    <img src="Spanish_Icon.gif" alt="Avatar 3" id="spanishpfp">
+
+  </div>
+
+  <button id="savebutton">Save </button>
+
+<script>
+const img1 = document.getElementById('vietpfp');
+const img2 = document.getElementById('swahilipfp');
+const img3 = document.getElementById('spanishpfp');
+
+
+const allImages = [img1, img2, img3];
+let selectedAvatar = null;
+function clearSelections() {
+    allImages.forEach(img => img.classList.remove('selected'));
+  }
+img1.addEventListener('click', () => {
+    clearSelections();
+    img1.classList.add('selected');
+    selectedAvatar = img1.src;
+  });
+  img2.addEventListener('click', () => {
+    clearSelections();
+    img2.classList.add('selected');
+    selectedAvatar = img2.src;
+  });
+  img3.addEventListener('click', () => {
+    clearSelections();
+    img3.classList.add('selected');
+    selectedAvatar = img3.src;
+  });
+
+document.getElementById('savebutton').addEventListener('click', () => {
+    if (selectedAvatar) {
+        localStorage.setItem('userAvatar',selectedAvatar);
+        console.log('avatar changed');
+        alert("Saved");
+    }
+    else{
+    alert("Choose one.");
+    }
+})
+  </script>
+
+</html>

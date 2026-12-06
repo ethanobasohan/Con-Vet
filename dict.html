@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <title>Con Vet Dictionary</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            width: 100vw;
+            color: rgb(255, 255, 255);
+            background-image: url(Study\ Background\ resized.gif);
+            background-size: 100% 100%; 
+            background-repeat: no-repeat;
+            background-position: center;
+            overflow: hidden;
+            font-family: "Press Start 2P", cursive;
+            text-align: center;
+            cursor: url('con_vet_cursor.gif'), auto;
+        }
+
+        #swahilidict-container {
+            bottom: 20px;
+            left: 675px;
+            position: absolute;
+            padding: 1px 5px;
+            display: inline-flex;
+            justify-content: center;
+            background-color: #215795;
+            font-size: 18px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s;
+            white-space: nowrap;
+        }
+        #swahilidict-container:hover {
+            background-color: #9e8869;
+            transform: scale(1.1);
+        }
+
+        #vietdict-container {
+            bottom: 20px;
+            left: 125px; 
+            position: absolute;
+            padding: 1px 5px;
+            display: inline-flex;
+            justify-content: center;
+            background-color: #215795;
+            font-size: 18px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s;
+            white-space: nowrap;
+        }
+
+        #vietdict-container:hover {
+            background-color: #9e8869;
+            transform: scale(1.1);
+        }
+
+        #hindidict-container {
+            bottom: 20px;
+            left: 925px;
+            position: absolute;
+            padding: 1px 5px;
+            display: inline-flex;
+            justify-content: center;
+            background-color: #215795;
+            font-size: 18px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s;
+            white-space: nowrap;
+        }
+
+        #hindidict-container:hover {
+            background-color: #9e8869;
+            transform: scale(1.1);
+        }
+
+        #japdict-container {
+            bottom: 20px;
+            left: 1150px;
+            position: absolute;
+            padding: 1px 5px;
+            display: inline-flex;
+            justify-content: center;
+            background-color: #215795;
+            font-size: 18px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s;
+            white-space: nowrap;
+        }
+
+        #japdict-container:hover {
+            background-color: #9e8869;
+            transform: scale(1.1);
+        }
+
+        #spanishdict-container {
+            bottom: 20px;
+            left: 425px;
+            position: absolute;
+            padding: 1px 5px;
+            display: inline-flex;
+            justify-content: center;
+            background-color: #215795;
+            font-size: 18px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s;
+            white-space: nowrap;
+        }
+
+        #spanishdict-container:hover {
+            background-color: #9e8869;
+            transform: scale(1.1);
+        }
+
+        #goback-container {
+            position: absolute;
+            bottom: 500px;
+            left: 50px; 
+        }
+
+        #goback-container img {
+            width: 200px;
+            height: auto;
+        }
+
+        #goback-container img:hover {
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+<body>
+    <audio id="bg-music" src="Dictionary_Background_Music.mp3" autoplay loop></audio>
+
+    <div id="goback-container">
+        <a href="main_page.html">
+        <img src="go_back.gif" alt="Goback">
+        </a>
+        <h3>Go Back</h3>
+    </div>
+
+    <div id="swahilidict-container">
+        <a href="swahili_dictionary.html" style="text-decoration: none;">
+            <h3 style="color: white;">Swahili</h3>
+        </a>
+    </div>
+
+    <div id="spanishdict-container">
+        <a href="Spanish_dictionary.html" style="text-decoration: none;">
+            <h3 style="color: white;">Spanish</h3>
+        </a>
+    </div>
+
+    <div id="vietdict-container">
+        <a href="viet_dictionary.html"  style="text-decoration: none;">
+            <h3 style="color: white;">Vietnamese</h3>
+        </a>
+    </div>
+
+    <div id="hindidict-container">
+        <a href="hindi_dictionary.html"  style="text-decoration: none;">
+            <h3 style="color: white;">Hindi</h3>
+        </a>
+    </div>
+
+    <div id="japdict-container">
+        <a href="jap_dict.html"  style="text-decoration: none;">
+            <h3 style="color: white;">Japanese</h3>
+        </a>
+    </div>
+</body>
+
+</html>

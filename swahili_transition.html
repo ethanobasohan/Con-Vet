@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <title>Intro Video</title>
+    <style>
+        body {
+            font-family: "Press Start 2P", cursive;
+            color: rgb(23, 180, 159);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #000;
+        }
+
+        #skipparrot-container {
+            position: absolute;
+            bottom: 150px;
+            left: 1200px; 
+        }
+
+        #skipparrot-container img {
+            width: 200px;
+            height: auto;
+        }
+    </style>
+</head>
+
+<body>
+    <video id="introVideo" width="80%" autoplay muted>
+        <source src="swahili_vid.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+    </video>
+
+    <audio id="introAudio" autoplay>
+        <source src="silent.wav" type="audio/wav">
+        Your browser does not support the audio tag.
+    </audio>
+
+    <div id="skipparrot-container">
+        <h3>Skip Cutscene?</h3>
+        <a href="all_swahili_levels.html">
+        <img src="skip.gif" alt="Game Mascot Title">
+        </a>
+    </div>
+
+    <script>
+        const video = document.getElementById('introVideo');
+        const audio = document.getElementById('introAudio');
+
+        // Attempt to play audio after page interaction or load
+        window.addEventListener('load', () => {
+            audio.play().catch(error => console.error("Audio playback failed: ", error));
+        });
+
+        video.onended = function () {
+            window.location.href = 'all_swahili_levels.html';
+        };
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <title> Levels</title>
+    <script type="text/javascript" src="levelprogression.js" defer></script>
+    <style>
+        body {
+            font-family: "Press Start 2P", cursive;
+            color: rgb(255, 255, 255);
+            margin: 0;
+            padding: 0;
+            background-color: #0a0c2a;
+            display: flex;
+            flex-direction: column; 
+            align-items: center;
+            justify-content: flex-start;
+            overflow-y: auto;
+            height: 100vh;
+            position: relative;
+            cursor: url('drum.png'), auto;
+
+        }
+
+        #banner {
+            width: 50%;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        #banner img {
+            width: 100%; 
+            height: auto;
+        }
+
+        #levels-container {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .level {
+            text-align: center;
+        }
+
+        .level img {
+            width: 150px;
+            height: auto;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .level img:hover {
+            transform: scale(1.1);
+        }
+
+        .level:nth-child(2) { 
+            margin-left: 60px;
+            margin-top: 30px;  
+        }
+
+        .level:nth-child(3) { 
+            margin-left: 120px;
+            margin-top: 30px;  
+        }
+
+        .level:nth-child(4) { 
+            margin-left: 120px;
+            margin-top: 30px;  
+        }
+
+        .level:nth-child(5) { 
+            margin-left: 60px;
+            margin-top: 30px;  
+        }
+
+        .level:nth-child(6) { 
+            margin-top: 30px;  
+        }
+
+        .level:nth-child(7) { 
+            margin-left: -60px;
+            margin-top: 30px;  
+        }
+
+        .level:nth-child(8) { 
+            margin-left: -120px;
+            margin-top: 30px;  
+        }
+
+        .level:nth-child(9) { 
+            margin-left: -120px;
+            margin-top: 30px;  
+        }
+
+        .level:nth-child(10) { 
+            margin-left: -60px;
+            margin-top: 30px;  
+        }
+
+        #parrot-container {
+            position: absolute;
+            bottom: 90px;
+            left: 50px; 
+        }
+
+        #parrot-container img {
+            width: 200px;
+            height: auto;
+        }
+
+        #Frog-container {
+            position: absolute;
+            bottom: 300px;
+            left: 1100px; 
+        }
+
+        #Frog-container img {
+            width: 200px;
+            height: auto;
+        }
+
+        #parrotstick-container {
+            position: absolute;
+            bottom: -7px;
+            left: -20px;  
+        }
+
+        #parrotstick-container img {
+            width: 600px;
+            height: auto;
+        }
+
+        #goback-container {
+            position: absolute;
+            bottom: 500px;
+            left: 50px; 
+        }
+
+        #goback-container img {
+            width: 200px;
+            height: auto;
+        }
+
+        #goback-container img:hover {
+            transform: scale(1.1);
+        }
+
+
+        #pronounce-container {
+            position: absolute;
+            bottom: 550px;
+            left: 1200px; 
+        }
+
+        #pronounce-container img {
+            width: 200px;
+            height: auto;
+        }
+
+        #pronounce-container img:hover {
+            transform: scale(1.1);
+        }
+
+        #frogstick-container {
+            position: absolute;
+            bottom: 300px;
+            left: 1115px;  
+        }
+
+        #frogstick-container img {
+            width: 200px;
+            height: auto;
+        }
+
+        #bush_baby-container {
+            position: absolute;
+            bottom: -340px;
+            left: 1200px;  
+        }
+
+        #bush_baby-container img {
+            width: 200px;
+            height: auto;
+        }
+
+        #bush_babystick-container {
+            position: absolute;
+            bottom: -420px;
+            left: 1115px;  
+        }
+
+        #bush_babystick-container img {
+            width: 400px;
+            height: auto;
+        }
+
+        .hidden {
+            display: none; 
+        }
+        .hidden img {
+            opacity: 0;
+        }
+    </style>
+</head>
+
+<body>
+    <audio id="bg-music" src="silent.wav" autoplay loop></audio>
+
+    <div id="parrot-container">
+        <img src="spanish_parrot.gif" alt="Game Mascot">
+    </div>
+    
+    <div id="banner">
+        <img src="viet_banner.png" alt="Game Levels Banner">
+    </div>
+
+    <div id="Frog-container">
+        <img src="Frog (2).gif" alt="Game Frog">
+    </div>
+
+    <div id="parrotstick-container">
+        <img src="stick1.png" alt="Stick">
+    </div>
+
+    <div id="Frogstick-container">
+        <img src="stick2.png" alt="Stick 2">
+    </div>
+
+    <div id="Bush_baby-container">
+        <img src="Bush baby (2).gif" alt="Bush baby">
+    </div>
+
+    <div id="Bush_babystick-container">
+        <img src="stick2.png" alt="bushbabystick">
+    </div>
+
+    <div id="goback-container">
+        <a href="main_page.html">
+        <img src="go_back.gif" alt="Goback">
+        </a>
+        <h3>Go Back</h3>
+    </div>
+
+    <div id="pronounce-container">
+        <a href="viet_pronunciation.html">
+        <img src="pronounce.gif" alt="Pronounce">
+        </a>
+        <h3>Pronunciation</h3>
+    </div>
+
+
+    <div id="levels-container">
+        <div class="level" data-level="level1">
+            <a href="Spanish_level_one.html">
+                <img src="easy_level.png" alt="Level 1">
+            </a>
+            <h3>Level 1</h3>
+        </div>
+        <div class="level"data-level="level2">
+            <a href="Spanish_Level_two.html">
+            <img src="easy_level.png" alt="Level 2">
+        </a>
+        <h3>Level 2</h3>
+        </div>
+        <div class="level"data-level="level3">
+            <a href="Spanish_level_three.html">
+            <img src="easy_level.png" alt="Level 3">
+        </a>
+        <h3>Level 3</h3>
+        </div>
+        <div class="level"data-level="level4">
+            <a href="Spanish_level_four.html">
+            <img src="medium_level.png" alt="Level 4">
+        </a>
+        <h3>Level 4</h3>
+        </div>
+        <div class="level"data-level="level5">
+            <a href="Spanish_level_five.html">
+            <img src="medium_level.png" alt="Level 5">
+        </a>
+        <h3>Level 5</h3>
+        </div>
+        <div class="level"data-level="level6">
+            <a href="Spanish_level_six.html">
+            <img src="medium_level.png" alt="Level 6">
+        </a>
+        <h3>Level 6</h3>
+        </div>
+        <div class="level"data-level="level7">
+            <a href="Spanish_level_seven.html">
+            <img src="medium_level.png" alt="Level 7">
+        </a>
+        <h3>Level 7</h3>
+        </div>
+        <div class="level"data-level="level8">
+            <a href="Spanish_level_eight.html">
+            <img src="hard_level.png" alt="Level 8">
+        </a>
+        <h3>Level 8</h3>
+        </div>
+        <div class="level"data-level="level9">
+            <a href="Spanish_level_nine.html">
+            <img src="hard_level.png" alt="Level 9">
+        </a>
+        <h3>Level 9</h3>
+        </div>
+        <div class="level"data-level="level10">
+            <a href="Spanish_level_ten.html">
+            <img src="hard_level.png" alt="Level 10">
+        </a>
+        <h3>Level 10</h3>
+        </div>
+    </div>
+
+<script>
+        // Function to create falling blossoms
+        function createBlossom() {
+            const blossom = document.createElement('div');
+            blossom.classList.add('blossom');
+            
+            // Randomize position and timing
+            const randomLeft = Math.random() * window.innerWidth;
+            const randomDelay = Math.random() * 5;
+            const randomDuration = Math.random() * 5 + 5; // Fall duration between 5 and 10 seconds
+
+            blossom.style.left = `${randomLeft}px`;
+            blossom.style.animationDuration = `${randomDuration}s`;
+            blossom.style.animationDelay = `${randomDelay}s`;
+
+            document.body.appendChild(blossom);
+
+            // Remove the blossom after it falls off the screen
+            setTimeout(() => {
+                blossom.remove();
+            }, (randomDuration + randomDelay) * 1000);
+        }
+
+        // Continuously create blossoms
+        setInterval(createBlossom, 300); // Create a new blossom every 300ms
+
+        //Music to continue playing:
+      document.addEventListener("DOMContentLoaded", function () {
+        let music = document.getElementById("bg-music");
+
+        // Check if the music was playing before
+        if (localStorage.getItem("musicPlaying") === "true") {
+            music.play();
+        }
+
+        music.onplay = function () {
+            localStorage.setItem("musicPlaying", "true");
+        };
+    });
+    </script>
+</body>
+</html>
+
+
+
+

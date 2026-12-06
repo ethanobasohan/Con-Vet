@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <title>Vietnamese Pronouns</title>
+  <script type="text/javascript" src="levelprogression.js" defer></script>
+  <style>
+  body {
+    font-family: "Press Start 2P", cursive;
+    color: rgb(255, 255, 255);
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    background-color: #f0f8ff;
+    background-image: url('Spanish_background.png');
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    cursor: url('lantern.png'), auto;
+  }
+
+  #parrot-container {
+    width: 30%;
+    text-align: center;
+  }
+
+  #question-container {
+    width: 70%;
+    padding: 20px;
+    bottom: 185px;
+    left: -50px;
+  }
+
+  img {
+    width: 200px;
+    height: auto;
+  }
+
+  .question {
+    margin-bottom: 20px;
+    font-family: "Press Start 2P", cursive;
+  }
+
+  .q{
+    font-family: "Press Start 2P", cursive;
+  }
+
+  .options button {
+    display: block;
+    margin: 10px 0;
+    padding: 10px;
+    font-size: 16px;
+    cursor: pointer;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-family: "Press Start 2P", cursive;
+  }
+
+  .summary {
+    display: none;
+    text-align: center;
+  }
+
+  .star-container img {
+    width: 50px;
+    margin: 5px;
+  }
+
+  #parrotstick-container {
+  position: absolute;
+  bottom: 190px;
+  left: -100px;  
+  }
+
+#parrotstick-container img {
+  width: 600px;
+  height: auto;
+  }
+
+  #goback-container {
+            position: absolute;
+            bottom: 500px;
+            left: 50px; 
+        }
+
+  #goback-container img {
+            width: 200px;
+            height: auto;
+        }
+
+        #goback-container img:hover {
+            transform: scale(1.1);
+        }
+
+</style>
+
+</head>
+<body data-level="level1">
+  <audio id="bg-music" src="silent.wav" autoplay loop></audio>
+  <div id="parrot-container">
+    <img id="parrot" src="language_parrot_idle.gif" alt="Parrot">
+  </div>
+
+  <div id="question-container">
+    <div id="quiz">
+      <div id="question" class="question"></div>
+      <div id="options" class="options"></div>
+    </div>
+
+    <div id="parrotstick-container">
+      <img src="stick1.png" alt="Stick">
+  </div>
+
+    <div id="summary" class="summary">
+      <div id="star-container" class="star-container"></div>
+      <div id="parrot-summary"></div>
+    </div>
+  </div>
+
+  <div id="goback-container">
+    <a href="all_spanish_levels.html">
+    <img src="go_back.gif" alt="Goback">
+    </a>
+    <h3>Go Back</h3>
+</div>
+<script>
+    const levelName = document.body.dataset.level;
+    const questions = [
+           { q: "Hello means", options: ["Hola", "Buenos Dia", "Buenos Tarde", "Adios"], answer: "Hola" },
+           { q: "Goodbye means", options: ["Hola", "Buenos Noches", "Adios", "Buenos Dia"], answer: "Adios" },
+           { q: "Good morning means", options: ["Buenos Tarde", "Buenos Noches", "Buenos Dia", "Como Estas"], answer: "Buenos Dia" },
+           { q: "Good afternoon means", options: ["Buenos Tarde", "Adios", "Como Estas", "Buenos Noche"], answer: "Buenos Tarde" },
+           { q: "Good evening means", options: ["Buenos Tarde", "Como Estas", "Hola", "Adios"], answer: "Buenos Tarde" },
+           { q: "Good night means", options: ["Buenos Noches", "Buenos Dia", "Como Estas", "Buenos Tarde"], answer: "Buenos Noches" },
+           { q: "How are you", type: "input", placeholder: "___ Estas?", answer: ["Como", "como"] },
+           { q: "Say 'Good evening' in Spanish", type: "input", placeholder: "Buenos ___", answer: ["Dia", "dia"] },
+           { q: "Say 'Good night' in Spanish", type: "input", placeholder: "Buenos ___", answer: ["Noches", "noches"] },
+           { q: "Say 'Good afternoon' in Spanish", type: "input", placeholder: "Buenos ___", answer: ["Tarde", "tarde"] }
+        ]
+
+
+    let currentQuestion = 0;
+    let score = 0;
+
+    const parrot = document.getElementById("parrot");
+    const questionDiv = document.getElementById("question");
+    const optionsDiv = document.getElementById("options");
+    const summaryDiv = document.getElementById("summary");
+    const starContainer = document.getElementById("star-container");
+
+    function loadQuestion() {
+      const q = questions[currentQuestion];
+      questionDiv.textContent = q.q;
+      optionsDiv.innerHTML = "";
+
+      if (q.type === "input") {
+        const input = document.createElement("input");
+        input.placeholder = q.placeholder;
+        const submitButton = document.createElement("button");
+        submitButton.textContent = "Submit";
+        submitButton.onclick = () => checkAnswer(input.value);
+        optionsDiv.appendChild(input);
+        optionsDiv.appendChild(submitButton);
+      } else {
+        q.options.forEach(option => {
+          const button = document.createElement("button");
+          button.textContent = option;
+          button.onclick = () => checkAnswer(option);
+          optionsDiv.appendChild(button);
+        });
+      }
+    }
+
+    function checkAnswer(answer) {
+      const q = questions[currentQuestion];
+      const isCorrect = Array.isArray(q.answer) ? q.answer.includes(answer) : answer === q.answer;
+
+      if (isCorrect) {
+        score++;
+        parrot.src = "language_parrot_happy.gif";
+
+        // Play the correct sound effect
+        const correctSound = new Audio("silent.wav");
+        correctSound.play();
+      } else {
+        parrot.src = "language_parrot_unhappy.gif";
+
+        // Play the wrong sound effect
+        const wrongSound = new Audio("silent.wav");
+        wrongSound.play();
+      }
+
+      currentQuestion++;
+      if (currentQuestion < questions.length) {
+        setTimeout(() => {
+          parrot.src = "language_parrot_idle.gif";
+          loadQuestion();
+        }, 1000);
+      } else {
+        showSummary();
+      }
+    }
+
+    function showSummary() {
+      document.getElementById("quiz").style.display = "none";
+      summaryDiv.style.display = "block";
+      starContainer.innerHTML = "";
+
+      let starCount = 0;
+      if (score >= 8) starCount = 5;
+      else if (score >= 5) starCount = 3;
+      else starCount = 1;
+
+      for (let i = 0; i < starCount; i++) {
+        const star = document.createElement("img");
+        star.src = "parrot_star.gif";
+        starContainer.appendChild(star);
+      }
+
+      const summaryParrot = document.createElement("img");
+      summaryParrot.src = score >= 5 ? "language_parrot_happy.gif" : "language_parrot_unhappy.gif";
+      const message = document.createElement("p");
+      message.textContent = score >= 5 ? "Congrats!" : "Try harder!";
+      summaryDiv.appendChild(summaryParrot);
+      summaryDiv.appendChild(message);
+
+      saveLevelProgress(levelName, starCount);
+
+
+      //Music to continue playing:
+      document.addEventListener("DOMContentLoaded", function () {
+        let music = document.getElementById("bg-music");
+
+        // Check if the music was playing before
+        if (localStorage.getItem("musicPlaying") === "true") {
+            music.play();
+        }
+
+        music.onplay = function () {
+            localStorage.setItem("musicPlaying", "true");
+        };
+    });
+    }
+
+    loadQuestion();
+  </script>
+</body>
+</html>
